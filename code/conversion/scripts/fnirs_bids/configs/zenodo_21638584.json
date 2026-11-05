@@ -1,0 +1,33 @@
+{
+ "reader": "table",
+ "include_regex": "fnirs_data/timeseries_standstill_\\d+\\.tsv$",
+ "table": {
+  "kind": "csv",
+  "sep": "\t",
+  "skiprows": 0,
+  "header": true,
+  "time_col": null,
+  "fs": 75.0,
+  "fs_source": "README §1/§2 'O2Hb/HHb at 75 Hz'; fnirs_data/channel_legend.txt 'Datafile sample rate: 75.00 Hz'; metadata/fnirs_data_dictionary.tsv '54931 rows @ 75 Hz'; probe timestamps give 74.95 Hz over 732.9 s",
+  "columns": "_(O2Hb|HHb)$",
+  "kind_map": {
+   "HbO": "_O2Hb$",
+   "HbR": "_HHb$"
+  }
+ },
+ "task": "standstill",
+ "paper_doi": "none",
+ "table_note": "OxySoft export of one Artinis Brite (two probes) standstill recording: sample_index, 96 alternating <probe>_Rx<r>_-_Tx<t>_O2Hb/_HHb concentration columns (48 channels), then head IMU, timestamp, battery and an empty Event column (not converted).",
+ "not_converted_note": "Head IMU (ACC/GYR of both probes), probe timestamps and battery columns, the synchronised session streams (session_data/: phone, watch, audio, video features) and the audio/video media (session_av/, including face video) are not included; they remain available from the source.",
+ "known_gaps": [
+  "concentration unit not stated in the column dictionary (unit field empty) -> n/a",
+  "Rx/Tx labels repeat across the two probes (25054, 25055), so source/detector indices are the table channel numbers 1-48 in column order (probe 25054 first), not the Rx/Tx numbers",
+  "census counts 55009 rows while metadata/fnirs_data_dictionary.tsv states 54931 samples; time is sample index / 75 Hz",
+  "Event column empty (dictionary: no OxySoft events recorded); IMU, timestamp and battery columns are not converted",
+  "no associated paper: the source README states that the paper once cited is not being written; doi:10.13039/501100005416 in the repository metadata is a funder ID",
+  "column names read from the file header and metadata/fnirs_data_columns_dictionary.tsv (the inspection sampled only session_data/ tables)"
+ ],
+ "known_issues": [
+  "The release does not state the unit of the HbO/HbR values: channels.tsv gives units n/a and the values are stored as released (their magnitudes alone do not identify the unit)"
+ ]
+}

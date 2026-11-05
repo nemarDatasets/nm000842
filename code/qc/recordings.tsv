@@ -1,0 +1,2 @@
+file	subject	n_channels	layout_sig	sci_median	cardiac_frac_median	pct_channels_flat_gt50	pct_channels_nan_gt50	pct_channels_saturated_gt5	log10_median_sd	z_sci_median	z_cardiac_frac_median	z_log10_median_sd
+sub-p001/nirs/sub-p001_task-standstill_nirs.snirf	p001	96	0824d62229ad	n/a	0.0253684	18.75	0.0	0.0	-1.72515	n/a	n/a	n/a

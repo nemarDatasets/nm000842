@@ -1,0 +1,110 @@
+{
+  "id": "zenodo_21638584",
+  "cid": "zenodo:21638584",
+  "format": "table",
+  "formats_seen": {
+    "table": 1,
+    "duplicates_by_fingerprint": 0
+  },
+  "n_selected": 1,
+  "recordings": [
+    {
+      "bids": "sub-p001/nirs/sub-p001_task-standstill_nirs.snirf",
+      "format": "table",
+      "src_exts": [
+        "tsv"
+      ],
+      "n_times_src": 54931,
+      "n_times_out": 54931,
+      "n_ch_src": 96,
+      "n_ch_out": 96,
+      "n_times_ok": true,
+      "n_ch_ok": true,
+      "time_equal": true,
+      "data_exact": true,
+      "data_max_abs_diff": 0.0,
+      "data_close": true,
+      "fs_src": 75.00000000006821,
+      "fs_out": 75.00000000006821,
+      "fs_ok": true,
+      "channels_equal": true,
+      "events_src": 0,
+      "events_out": 0,
+      "ok": true,
+      "mne_ok": true,
+      "mne_n_times": 54931,
+      "mne_n_ch": 96,
+      "notes": [
+        "signal table without a probe layout: source/detector indices are the table channel numbers",
+        "time = sample index / 75.0 Hz (README §1/§2 'O2Hb/HHb at 75 Hz'; fnirs_data/channel_legend.txt 'Datafile sample rate: 75.00 Hz'; metadata/fnirs_data_dictionary.tsv '54931 rows @ 75 Hz'; probe timestamps give 74.95 Hz over 732.9 s)",
+        "hemoglobin unit uM written as SNIRF dataUnit (from the documented export convention of the software, not the dataset (OxySoft User Manual v1.0 (Artinis), copy https://www.scribd.com/document/668055804/OxySoft-Manual-v1-0, Chap. 4)); values unchanged",
+        "probe wavelengths [760.0, 850.0] nm (hemoglobin-only source file) from from the device specification, not the dataset (https://alivelearn.net/wp-content/uploads/2020/04/Brite-Leaflet-1.pdf (Artinis Brite Leaflet rev. 1902); also https://neurolite.ch/sites/default/files/Brite%20M)"
+      ],
+      "events_stats": {
+        "raw_rows": 0,
+        "placeholder_rows": 0,
+        "duplicate_rows": 0
+      },
+      "events_from": "reader_stim",
+      "events_expected": 0,
+      "events_tsv": 0,
+      "events_max_onset_s": null,
+      "events_min_onset_s": null,
+      "events_onset_unparsable": 0,
+      "fs": 75.0,
+      "duration_s": 732.413,
+      "pos_dim": 0,
+      "n_channels": 96,
+      "types": {
+        "NIRSCWHBO": 48,
+        "NIRSCWHBR": 48
+      }
+    }
+  ],
+  "errors": [],
+  "subject_rules": {
+    "auto:folder": 1
+  },
+  "subjects": 1,
+  "subjects_census": "unknown",
+  "subjects_expected": null,
+  "events_beyond_recording_ok": [],
+  "hours": 0.203,
+  "n_ok": 1,
+  "n_fail": 0,
+  "n_source_unusable": 0,
+  "allow_failures": false,
+  "rt_all": true,
+  "seconds": 6.4,
+  "facts": {
+    "wavelengths": {
+      "value": [
+        760,
+        850
+      ],
+      "confidence": "device-spec"
+    },
+    "hb_unit": {
+      "value": "uM",
+      "confidence": "software-convention"
+    },
+    "device": {
+      "value": "Artinis Brite (Brite Frontal 24 channels, 2 probes 25054/25055)",
+      "confidence": "stated"
+    },
+    "sampling_frequency": {
+      "value": 75.0,
+      "confidence": "stated"
+    },
+    "path_length": {
+      "value": {
+        "sd_distance_mm": [
+          35.0,
+          30.0
+        ],
+        "dpf": 6.0
+      },
+      "confidence": "stated"
+    }
+  }
+}

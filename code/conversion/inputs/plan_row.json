@@ -1,0 +1,18 @@
+{
+ "id": "zenodo_21638584",
+ "cid": "zenodo:21638584",
+ "decision": "convert",
+ "reason": "",
+ "family": "table",
+ "fam_order": "4",
+ "hours": "39.67",
+ "participants": "unknown",
+ "format": "generic:tsv",
+ "device": "Artinis",
+ "licence": "CC-BY-4.0",
+ "size_gb": "0.67",
+ "n_files": "5",
+ "bids_compliant": "no",
+ "local_path": "/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103/data/zenodo/21638584",
+ "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)"
+}

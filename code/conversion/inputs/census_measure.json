@@ -1,0 +1,104 @@
+{
+ "cid": "zenodo:21638584",
+ "code": "census-2026-11-04c",
+ "target_dir": "/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103/data/zenodo/21638584",
+ "time": "2026-11-04T13:58:06Z",
+ "recordings": [
+  {
+   "format": "generic:tsv",
+   "path": "fNIRS.zip!fNIRS/session_data/audio_348.tsv",
+   "size": 20639,
+   "n_samples": 742,
+   "fs": 1.0,
+   "fs_src": "time column 0 (Time)",
+   "n_series": 5,
+   "duration_s": 742.0,
+   "why": "742 rows x 5 cols, fs=1.0 (time column 0 (Time)), dur=742s, tokens=[]"
+  },
+  {
+   "format": "generic:tsv",
+   "path": "fNIRS.zip!fNIRS/session_data/video_348.tsv",
+   "size": 7101,
+   "n_samples": 482,
+   "fs": 1.0,
+   "fs_src": "time column 0 (Time)",
+   "n_series": 3,
+   "duration_s": 482.0,
+   "why": "482 rows x 3 cols, fs=1.0 (time column 0 (Time)), dur=482s, tokens=[]"
+  },
+  {
+   "format": "generic:tsv",
+   "path": "fNIRS.zip!fNIRS/session_data/audio_gopro_348.tsv",
+   "size": 13353,
+   "n_samples": 481,
+   "fs": 1.0,
+   "fs_src": "time column 0 (Time)",
+   "n_series": 5,
+   "duration_s": 481.0,
+   "why": "481 rows x 5 cols, fs=1.0 (time column 0 (Time)), dur=481s, tokens=[]"
+  },
+  {
+   "format": "generic:tsv",
+   "path": "fNIRS.zip!fNIRS/session_data/phone_348_raw.tsv",
+   "size": 13159020,
+   "n_samples": 85602,
+   "fs": null,
+   "fs_src": "",
+   "n_series": 19,
+   "duration_s": null,
+   "why": "85602 rows x 19 cols, fs=None (), dur=Nones, tokens=[]"
+  },
+  {
+   "format": "generic:tsv",
+   "path": "fNIRS.zip!fNIRS/session_data/watch_348.tsv",
+   "size": 5720,
+   "n_samples": 480,
+   "fs": 1.0,
+   "fs_src": "time column 0 (Time)",
+   "n_series": 3,
+   "duration_s": 480.0,
+   "why": "480 rows x 3 cols, fs=1.0 (time column 0 (Time)), dur=480s, tokens=[]"
+  },
+  {
+   "format": "generic:tsv",
+   "path": "fNIRS.zip!fNIRS/fnirs_data/timeseries_standstill_348.tsv",
+   "size": 61896445,
+   "n_samples": 55009,
+   "fs": null,
+   "fs_src": "",
+   "n_series": 124,
+   "duration_s": null,
+   "why": "55009 rows x 124 cols, fs=None (), dur=Nones, tokens=['hhb', 'o2hb']"
+  }
+ ],
+ "sidecars": [],
+ "participants": [],
+ "channels_tsv": [],
+ "events_types": {},
+ "errors": [],
+ "exts": {
+  "tsv": 19,
+  "png": 9,
+  "txt": 5,
+  "md": 3,
+  "wav": 3,
+  "mp4": 2,
+  "cff": 2,
+  "json": 1,
+  "py": 1
+ },
+ "n_files": 5,
+ "bytes": 667430402,
+ "n_entries": 45,
+ "bids_dirs": [],
+ "dup_skipped": 2,
+ "kind_counts": {
+  "readme": 3,
+  "generic": 22
+ },
+ "generic_derivative_skipped": 0,
+ "generic_candidates": 22,
+ "state": "measured",
+ "seconds": 0.8,
+ "_enrich_note": "fields names_sample/readme and per-recording meta (acquisition metadata) left out; not read by the converter"
+}
