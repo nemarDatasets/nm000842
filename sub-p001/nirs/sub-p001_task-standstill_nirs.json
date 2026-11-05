@@ -1,0 +1,52 @@
+{
+  "TaskName": "standstill",
+  "SamplingFrequency": 75.0,
+  "NIRSChannelCount": 96,
+  "NIRSSourceOptodeCount": 48,
+  "NIRSDetectorOptodeCount": 48,
+  "RecordingDuration": 732.413,
+  "RecordingType": "continuous",
+  "FactsProvenance": {
+    "wavelengths": {
+      "Value": [
+        760,
+        850
+      ],
+      "Confidence": "device-spec",
+      "Source": "https://alivelearn.net/wp-content/uploads/2020/04/Brite-Leaflet-1.pdf (Artinis Brite Leaflet rev. 1902); also https://neurolite.ch/sites/default/files/Brite%20MKIII%20Flyer.pdf (Brite Leaflet v2.4 rev 2306)",
+      "Quote": "LIGHT SOURCE 10 or 11 light emitting diodes, each with 2 wavelengths ... WAVELENGTHS Standard nominal 760 and 850 nm, others possible",
+      "Note": "Nominal pair for the Brite. The release (fNIRS/fnirs_data/channel_legend.txt, OxySoft header) lists per-LED actual values: odd LEDs 750-765 nm, even LEDs 840-845 nm (device 1 and 2). Write nominal [760, 850] in probe/wavelengths; optionally keep the per-LED actual table in a note / measurementList wavelengthActual."
+    },
+    "hb_unit": {
+      "Value": "uM",
+      "Confidence": "software-convention",
+      "Source": "OxySoft User Manual v1.0 (Artinis), copy https://www.scribd.com/document/668055804/OxySoft-Manual-v1-0, Chap. 4",
+      "Quote": "Concentration changes, which are based on the measured optical densities, are displayed in the graphs with traces in micromolar (µM). ... The unit along the y-axis is relative concentration (µmol, 10-6 mol/l)",
+      "Note": "channel_legend.txt starts \"OxySoft export of: standstill.14.12.23\"; sensor_provenance.tsv: \"units fNIRS O2Hb/HHb: concentration change\" (no unit). Magnitude: median |O2Hb| 1.08, std 0.41 -> consistent with uM."
+    },
+    "device": {
+      "Value": "Artinis Brite (Brite Frontal 24 channels, 2 probes 25054/25055)",
+      "Confidence": "stated",
+      "Source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt + metadata/sensor_provenance.tsv",
+      "Quote": "Optode-template: Brite Frontal 24 channels, Brite 1x24 channel long ... Device ids: 25054 25055"
+    },
+    "sampling_frequency": {
+      "Value": 75.0,
+      "Confidence": "stated",
+      "Source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt",
+      "Quote": "Datafile sample rate: 75.00 Hz"
+    },
+    "path_length": {
+      "Value": {
+        "sd_distance_mm": [
+          35.0,
+          30.0
+        ],
+        "dpf": 6.0
+      },
+      "Confidence": "stated",
+      "Source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt",
+      "Quote": "Optode distance (mm): 35.00 30.00 ... DPF: 6.00 6.00"
+    }
+  }
+}

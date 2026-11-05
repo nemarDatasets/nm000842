@@ -1,0 +1,53 @@
+{
+  "facts": {
+    "wavelengths": {
+      "value": [
+        760,
+        850
+      ],
+      "confidence": "device-spec",
+      "source": "https://alivelearn.net/wp-content/uploads/2020/04/Brite-Leaflet-1.pdf (Artinis Brite Leaflet rev. 1902); also https://neurolite.ch/sites/default/files/Brite%20MKIII%20Flyer.pdf (Brite Leaflet v2.4 rev 2306)",
+      "quote": "LIGHT SOURCE 10 or 11 light emitting diodes, each with 2 wavelengths ... WAVELENGTHS Standard nominal 760 and 850 nm, others possible",
+      "note": "Nominal pair for the Brite. The release (fNIRS/fnirs_data/channel_legend.txt, OxySoft header) lists per-LED actual values: odd LEDs 750-765 nm, even LEDs 840-845 nm (device 1 and 2). Write nominal [760, 850] in probe/wavelengths; optionally keep the per-LED actual table in a note / measurementList wavelengthActual."
+    },
+    "hb_unit": {
+      "value": "uM",
+      "confidence": "software-convention",
+      "source": "OxySoft User Manual v1.0 (Artinis), copy https://www.scribd.com/document/668055804/OxySoft-Manual-v1-0, Chap. 4",
+      "quote": "Concentration changes, which are based on the measured optical densities, are displayed in the graphs with traces in micromolar (µM). ... The unit along the y-axis is relative concentration (µmol, 10-6 mol/l)",
+      "note": "channel_legend.txt starts \"OxySoft export of: standstill.14.12.23\"; sensor_provenance.tsv: \"units fNIRS O2Hb/HHb: concentration change\" (no unit). Magnitude: median |O2Hb| 1.08, std 0.41 -> consistent with uM."
+    },
+    "device": {
+      "value": "Artinis Brite (Brite Frontal 24 channels, 2 probes 25054/25055)",
+      "confidence": "stated",
+      "source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt + metadata/sensor_provenance.tsv",
+      "quote": "Optode-template: Brite Frontal 24 channels, Brite 1x24 channel long ... Device ids: 25054 25055"
+    },
+    "sampling_frequency": {
+      "value": 75.0,
+      "confidence": "stated",
+      "source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt",
+      "quote": "Datafile sample rate: 75.00 Hz"
+    },
+    "path_length": {
+      "value": {
+        "sd_distance_mm": [
+          35.0,
+          30.0
+        ],
+        "dpf": 6.0
+      },
+      "confidence": "stated",
+      "source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt",
+      "quote": "Optode distance (mm): 35.00 30.00 ... DPF: 6.00 6.00"
+    }
+  },
+  "confidence_classes": {
+    "stated": "stated by the data release",
+    "paper": "stated by the associated paper",
+    "device-spec": "from the device specification, not the dataset",
+    "software-convention": "from the documented export convention of the software, not the dataset",
+    "derived-from-data": "derived from the data, not stated by the release"
+  },
+  "rule": "Find missing facts in the release, paper, device specification, software convention or data; record source, quote and confidence; never invent a value"
+}
