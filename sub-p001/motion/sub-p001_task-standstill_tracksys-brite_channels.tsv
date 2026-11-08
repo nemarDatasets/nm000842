@@ -1,0 +1,13 @@
+name	component	type	tracked_point	units	description
+ACC_X_25054	x	ACCEL	probe25054	mg	headband accelerometer, probe 25054, X axis, milli-g (1000 mg = 1 g; release column ACC_X_25054_mg)
+ACC_Y_25054	y	ACCEL	probe25054	mg	headband accelerometer, probe 25054, Y axis, milli-g (1000 mg = 1 g; release column ACC_Y_25054_mg)
+ACC_Z_25054	z	ACCEL	probe25054	mg	headband accelerometer, probe 25054, Z axis, milli-g (1000 mg = 1 g; release column ACC_Z_25054_mg)
+GYR_X_25054	x	GYRO	probe25054	deg/s	headband gyroscope, probe 25054, X axis, degrees per second (release column GYR_X_25054)
+GYR_Y_25054	y	GYRO	probe25054	deg/s	headband gyroscope, probe 25054, Y axis, degrees per second (release column GYR_Y_25054)
+GYR_Z_25054	z	GYRO	probe25054	deg/s	headband gyroscope, probe 25054, Z axis, degrees per second (release column GYR_Z_25054)
+ACC_X_25055	x	ACCEL	probe25055	mg	headband accelerometer, probe 25055, X axis, milli-g (1000 mg = 1 g; release column ACC_X_25055_mg)
+ACC_Y_25055	y	ACCEL	probe25055	mg	headband accelerometer, probe 25055, Y axis, milli-g (1000 mg = 1 g; release column ACC_Y_25055_mg)
+ACC_Z_25055	z	ACCEL	probe25055	mg	headband accelerometer, probe 25055, Z axis, milli-g (1000 mg = 1 g; release column ACC_Z_25055_mg)
+GYR_X_25055	x	GYRO	probe25055	deg/s	headband gyroscope, probe 25055, X axis, degrees per second (release column GYR_X_25055)
+GYR_Y_25055	y	GYRO	probe25055	deg/s	headband gyroscope, probe 25055, Y axis, degrees per second (release column GYR_Y_25055)
+GYR_Z_25055	z	GYRO	probe25055	deg/s	headband gyroscope, probe 25055, Z axis, degrees per second (release column GYR_Z_25055)

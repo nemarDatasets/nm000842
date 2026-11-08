@@ -1,0 +1,13 @@
+{
+    "TaskName": "standstill",
+    "SamplingFrequency": 75.0,
+    "ACCELChannelCount": 6,
+    "GYROChannelCount": 6,
+    "MotionChannelCount": 12,
+    "TrackedPointsCount": 2,
+    "TrackingSystemName": "Artinis Brite headband, built-in 6-axis IMU of both probes",
+    "Manufacturer": "Artinis",
+    "RecordingDuration": 732.413,
+    "SamplingFrequencyEffective": 75.0,
+    "MissingValues": "n/a"
+}

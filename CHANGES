@@ -1,3 +1,5 @@
+1.0.2
+  - Added motion: the headband IMU of both probes (tracksys-brite, same rows as the fNIRS samples) and the chest phone IMU of the same session (tracksys-phone, own clock, documented 134 s offset) under sub-p001/motion/; code/modalities/ (converter and report); README section 'Motion (added to this copy)'; dataset_description GeneratedBy entry for the conversion.
 1.0.1
   - sourcedata/ added: the original release files exactly as downloaded (4 files, 42,365 bytes; 1 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
   - code/ added: converter snapshot 518b640682, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.

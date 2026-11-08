@@ -1,0 +1,19 @@
+{
+    "TaskName": "standstill",
+    "SamplingFrequency": 140.811,
+    "LATENCYChannelCount": 1,
+    "ACCELChannelCount": 6,
+    "GYROChannelCount": 3,
+    "MISCChannelCount": 2,
+    "MAGNChannelCount": 3,
+    "ORNTChannelCount": 3,
+    "MotionChannelCount": 18,
+    "TrackedPointsCount": 1,
+    "TrackingSystemName": "chest-worn smartphone (interleaved sensor log)",
+    "Manufacturer": "Samsung",
+    "ManufacturersModelName": "Galaxy S23",
+    "SoftwareVersions": "Physics Toolbox Sensor Suite",
+    "SamplingFrequencyEffective": 140.811,
+    "RecordingDuration": 604.54,
+    "MissingValues": "n/a"
+}

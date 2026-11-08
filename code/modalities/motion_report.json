@@ -1,0 +1,126 @@
+{
+ "modality": "Motion",
+ "date_policy": "unknown",
+ "line_noise_decision": null,
+ "skipped": [
+  {
+   "reason": "heart rate and uncalibrated skin temperature at 1 Hz; the time origin of the watch log relative to the fNIRS recording is not documented (the session log holds no timing), so a physio StartTime cannot be stated",
+   "source": "fNIRS.zip!fNIRS/session_data/watch_348.tsv"
+  },
+  {
+   "reason": "audio and video are not deposited",
+   "source": "fNIRS.zip!fNIRS/session_av/ and the audio/video feature tables of session_data/"
+  },
+  {
+   "reason": "absolute clock and device status columns, not motion",
+   "source": "fNIRS.zip!fNIRS/fnirs_data/timeseries_standstill_348.tsv timestamp, battery and calibration columns"
+  },
+  {
+   "reason": "logger gain setting, not a motion signal ('-inf' until the first light reading)",
+   "source": "fNIRS.zip!fNIRS/session_data/phone_348_raw.tsv column Gain"
+  }
+ ],
+ "summary": {
+  "n": 2,
+  "subjects": 1,
+  "sync": {
+   "same clock": 1,
+   "documented offset": 1
+  },
+  "hours": 0.371,
+  "sfreqs": [
+   75.0,
+   140.811
+  ],
+  "files": 6
+ },
+ "items": [
+  {
+   "sub": "p001",
+   "ses": null,
+   "task": "standstill",
+   "run": null,
+   "duration_s": 732.413,
+   "units": {
+    "acc_probe25054_norm_mg_median": 1006.2131980847796,
+    "acc_probe25054_z_mg_median": 963.0
+   },
+   "sync": {
+    "verdict": "same clock",
+    "reason": "same rows as the fNIRS samples of this copy"
+   },
+   "tracksys": "brite",
+   "note": "rows are the fNIRS samples: motion sample k is fNIRS sample k",
+   "files": [
+    "sub-p001_task-standstill_tracksys-brite_motion.tsv",
+    "sub-p001_task-standstill_tracksys-brite_motion.json",
+    "sub-p001_task-standstill_tracksys-brite_channels.tsv"
+   ],
+   "source": "fNIRS.zip!fNIRS/fnirs_data/timeseries_standstill_348.tsv (ACC/GYR columns)",
+   "sampling_frequency": 75.0,
+   "n_samples": 54931,
+   "channel_types": {
+    "ACC_X_25054": "ACCEL (mg)",
+    "ACC_Y_25054": "ACCEL (mg)",
+    "ACC_Z_25054": "ACCEL (mg)",
+    "GYR_X_25054": "GYRO (deg/s)",
+    "GYR_Y_25054": "GYRO (deg/s)",
+    "GYR_Z_25054": "GYRO (deg/s)",
+    "ACC_X_25055": "ACCEL (mg)",
+    "ACC_Y_25055": "ACCEL (mg)",
+    "ACC_Z_25055": "ACCEL (mg)",
+    "GYR_X_25055": "GYRO (deg/s)",
+    "GYR_Y_25055": "GYRO (deg/s)",
+    "GYR_Z_25055": "GYRO (deg/s)"
+   },
+   "copy_data_bytes_equal": null
+  },
+  {
+   "sub": "p001",
+   "ses": null,
+   "task": "standstill",
+   "run": null,
+   "duration_s": 604.505,
+   "units": {
+    "gF_norm_g_median": 1.000958990168928
+   },
+   "sync": {
+    "verdict": "documented offset",
+    "offset_s": 134.0,
+    "reason": "no shared clock; phone t = 0 is 134 s into the fNIRS recording per the release README (signal cross-correlation by the authors)"
+   },
+   "tracksys": "phone",
+   "note": "SamplingFrequency is the mean row rate of the interleaved log; every row has its own time in the LATENCY channel; the Gain column is not added",
+   "files": [
+    "sub-p001_task-standstill_tracksys-phone_motion.tsv",
+    "sub-p001_task-standstill_tracksys-phone_motion.json",
+    "sub-p001_task-standstill_tracksys-phone_channels.tsv"
+   ],
+   "source": "fNIRS.zip!fNIRS/session_data/phone_348_raw.tsv",
+   "sampling_frequency": 140.811,
+   "n_samples": 85121,
+   "channel_types": {
+    "time": "LATENCY (s)",
+    "gFx": "ACCEL (g)",
+    "gFy": "ACCEL (g)",
+    "gFz": "ACCEL (g)",
+    "ax": "ACCEL (m/s^2)",
+    "ay": "ACCEL (m/s^2)",
+    "az": "ACCEL (m/s^2)",
+    "wx": "GYRO (rad/s)",
+    "wy": "GYRO (rad/s)",
+    "wz": "GYRO (rad/s)",
+    "p": "MISC (hPa)",
+    "Bx": "MAGN (uT)",
+    "By": "MAGN (uT)",
+    "Bz": "MAGN (uT)",
+    "I": "MISC (n/a)",
+    "Azimuth": "ORNT (deg)",
+    "Pitch": "ORNT (deg)",
+    "Roll": "ORNT (deg)"
+   },
+   "copy_data_bytes_equal": null
+  }
+ ],
+ "phone_offset_to_fnirs_s": 134.0
+}

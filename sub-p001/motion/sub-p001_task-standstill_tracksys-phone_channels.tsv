@@ -1,0 +1,19 @@
+name	component	type	tracked_point	units	description	sampling_frequency
+time	n/a	LATENCY	chest	s	seconds from the phone logger start (phone clock); phone t = 0 is 134 s into the fNIRS recording per the release README (measured by the authors from the signals)	n/a
+gFx	x	ACCEL	chest	g	accelerometer, total specific force including gravity, in g (standard gravity, 9.80665 m/s^2); about 51 Hz	51
+gFy	y	ACCEL	chest	g	accelerometer, total specific force including gravity, in g; about 51 Hz	51
+gFz	z	ACCEL	chest	g	accelerometer, total specific force including gravity, in g; about 51 Hz	51
+ax	x	ACCEL	chest	m/s^2	fused linear acceleration (gravity removed by sensor fusion), m/s^2; advances at the gyroscope rate of about 15 Hz	15
+ay	y	ACCEL	chest	m/s^2	fused linear acceleration, m/s^2; about 15 Hz	15
+az	z	ACCEL	chest	m/s^2	fused linear acceleration, m/s^2; about 15 Hz	15
+wx	x	GYRO	chest	rad/s	gyroscope angular velocity, rad/s; about 15 Hz	15
+wy	y	GYRO	chest	rad/s	gyroscope angular velocity, rad/s; about 15 Hz	15
+wz	z	GYRO	chest	rad/s	gyroscope angular velocity, rad/s; about 15 Hz	15
+p	n/a	MISC	chest	hPa	air pressure, hPa	n/a
+Bx	x	MAGN	chest	uT	magnetometer, microtesla; about 15 Hz	15
+By	y	MAGN	chest	uT	magnetometer, microtesla; about 15 Hz	15
+Bz	z	MAGN	chest	uT	magnetometer, microtesla; about 15 Hz	15
+I	n/a	MISC	chest	n/a	light / illuminance reading of the phone (unit not stated in the release)	n/a
+Azimuth	n/a	ORNT	chest	deg	device orientation, azimuth, degrees	n/a
+Pitch	n/a	ORNT	chest	deg	device orientation, pitch, degrees	n/a
+Roll	n/a	ORNT	chest	deg	device orientation, roll, degrees	n/a

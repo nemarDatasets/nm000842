@@ -20,7 +20,7 @@ A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal 
 - Recordings converted: 1 of 1 selected (table files in the release); subjects: 1; total duration: 0.203 h.
 - fNIRS recording files found by the census, by format: {'table': 1}. Only the table files were converted.
 - Other files in the release, not converted (file type: count, from the census inventory): {'png': 9, 'wav': 3, 'mp4': 2, 'cff': 2, 'py': 1}. They stay available from the source repository.
-- Head IMU (ACC/GYR of both probes), probe timestamps and battery columns, the synchronised session streams (session_data/: phone, watch, audio, video features) and the audio/video media (session_av/, including face video) are not included; they remain available from the source.
+- Probe timestamps and battery columns, the watch, audio and video feature streams of session_data/ and the audio/video media (session_av/, including face video) are not included; they remain available from the source. The head IMU (ACC/GYR of both probes) and the chest phone IMU (session_data/phone_348_raw.tsv) are included (section 'Motion (added to this copy)').
 - Tasks (BIDS task labels): standstill.
 - Device (census): Artinis.
 - Signal type (census): Hb concentration (table names/headers).
@@ -74,6 +74,15 @@ Acquisition facts that the recording files do not state, with where each value c
 - Event column empty (dictionary: no OxySoft events recorded); IMU, timestamp and battery columns are not converted.
 - no associated paper: the source README states that the paper once cited is not being written; doi:10.13039/501100005416 in the repository metadata is a funder ID.
 - column names read from the file header and metadata/fnirs_data_columns_dictionary.tsv (the inspection sampled only session_data/ tables).
+
+## Motion (added to this copy)
+
+- 2 motion recordings were added under sub-p001/motion/ for the single fNIRS run (task standstill), from the release file fNIRS.zip:
+  - tracksys-brite: the built-in 6-axis IMU of both headband probes (accelerometer ACC and gyroscope GYR, x/y/z, probes 25054 and 25055; 12 channels), from the columns of fnirs_data/timeseries_standstill_348.tsv. These are the same rows as the fNIRS samples (75 Hz, 54931 samples), so motion sample k is fNIRS sample k. Units from the release channel map: milli-g (1000 mg = 1 g; median acceleration norm of probe 25054 1006 mg at rest) and degrees per second.
+  - tracksys-phone: the chest-worn phone IMU of the same session (session_data/phone_348_raw.tsv, 85121 rows over 604.5 s): accelerometer gF* in g (median norm 1.001 g), fused linear acceleration a* in m/s^2, gyroscope w* in rad/s, magnetometer B* in microtesla, orientation in degrees, air pressure (hPa) and the light reading as MISC. The log is interleaved: each row is one sensor update and the other columns hold their last value, as logged; the time column is the LATENCY channel, and SamplingFrequency is the mean row rate (140.811 rows/s; accelerometer about 51 Hz, fused, gyroscope and magnetometer about 15 Hz per the release).
+- Values are the release's text values, unchanged.
+- Sync: the headband IMU shares the fNIRS clock (same file and rows). The phone has no shared clock with the fNIRS: the release README states that phone t = 0 is 134 s into the fNIRS recording, measured by the authors from the signals (cross-correlation of the instantaneous cardiac frequency, r = 0.76, and of band-limited speed envelopes, r = 0.63); add 134 s to the phone LATENCY to place it on the fNIRS time axis.
+- Not added: the smartwatch file session_data/watch_348.tsv (heart rate and a skin temperature that the release dictionary calls uncalibrated, 1 Hz), because its time origin relative to the fNIRS is not documented (the session log is the diary row and holds no timing); the probe timestamp, battery and calibration-status columns; the phone's Gain column (a logger setting); and the audio and video files with their feature tables.
 
 ## Source data, code and quality checks (version 1.0.1)
 
