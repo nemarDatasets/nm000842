@@ -1,0 +1,192 @@
+# Plain text of the repository record: Jensenius, Alexander Refsum (first author) (2026). fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording). https://doi.org/10.5281/zenodo.21964830
+# Source of this copy: https://api.datacite.org/dois/10.5281%2Fzenodo.21964830 (1.5.1), retrieved 2026-11-08T15:30:59Z; source sha256 c32d207a024f62b9235f2a6db7d9173231ce1f06181ca9a82e5cbdc8aa1113c2.
+# Licence of this copy: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
+# Converted to plain text by the facts lane (html). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
+
+## record
+
+Title: fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
+
+Creators: Jensenius, Alexander Refsum
+
+Publisher: University of Oslo; publication year 2026; DOI 10.5281/zenodo.21964830; version 1.5.1
+
+## record > rights
+
+Rights: Creative Commons Attribution 4.0 International https://creativecommons.org/licenses/by/4.0/legalcode
+
+## record > description (Abstract)
+
+A single 12-minute standstill recording ([screened]) with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis IMU logged on the same clock. The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw and project files are included as the authoritative source. NB: the montage has no short-separation channels, so the systemic component cannot be measured on its own and regressed out, and the recording is not usable for neural inference without systemic correction. Part of the Oslo Standstill Database. This recording is StillStanding365 session 348 ([screened]); the same session's chest-worn phone IMU, wrist heart rate and environment features are in the StillStanding365 record, giving four independent measurements of the same heartbeat that agree within 2 bpm. This record is self-contained: the same session's chest-worn phone IMU, wrist heart rate and skin temperature, and acoustic and visual environment features are copied in under session_data/, with the day's diary row and data dictionaries. Raw audio and video for the session are included: a full-body view for studying sway, a face crop for remote photoplethysmography, the 4-channel AmbiX ambisonic audio, and the synchronisation claps.Formats. tab-separated text (.tsv) and PNG images. Column dictionaries named *_dictionary.tsv define the columns, and the README describes any table that has none.
+
+Funding. Research Council of Norway (funder DOI 10.13039/501100005416): 322364 (fourMs Lab, University of Oslo); 262762 (RITMO Centre for Interdisciplinary Studies in Rhythm, Time and Motion); 324003 (AMBIENT — Bodily Entrainment to Audiovisual Rhythms).
+
+## record > related identifiers
+
+IsPartOf DOI 10.5281/zenodo.21653072
+
+IsDerivedFrom DOI 10.5281/zenodo.21653074
+
+IsSupplementedBy DOI 10.5281/zenodo.21953120
+
+IsVersionOf DOI 10.5281/zenodo.21638584
+
+## record > subjects
+
+Subject: fNIRS
+
+Subject: standstill
+
+Subject: micromotion
+
+Subject: IMU
+
+Subject: systemic physiology
+
+Subject: RITMO
+
+## attached document README.md > README.md
+
+# fNIRS standstill—frontal brain imaging with a synchronous head IMU
+
+A single standstill recording combining functional near-infrared spectroscopy (fNIRS) of the frontal cortex with the headband's built-in inertial unit.
+
+Creator: Alexander Refsum Jensenius Publisher: fourMs Lab, University of Oslo Data collected: [screened] (Oslo) Same session as: StillStanding365 day 348---see §1.1 Participant: 1 (the author) Duration: ~12 min (732 s) Task: Standing still License: CC BY 4.0 (data) DOI: [10.5281/zenodo.21638584](https://doi.org/10.5281/zenodo.21638584)---the concept DOI, which always resolves to the newest version
+
+---
+
+## 1. What this record is
+
+One 12-minute standstill while wearing an *Artinis Brite* frontal fNIRS headband (two probes, ids 25054 & 25055; 24 channels, each giving oxygenated *O2Hb* and deoxygenated *HHb* haemoglobin; 16 receivers / 40 sources; *75 Hz*). The Brite's built-in 6-axis IMU (accelerometer + gyroscope) logged head motion synchronously with the brain signal, so this recording carries head micromotion, head tilt, and frontal haemodynamics together.
+
+The task was to stand still on the floor. There was no experimental stimulus and no instruction to minimise motion. That matters when comparing this record with others. Across the Oslo Standstill Database the task differs. Some are standstill competitions focused on being as still as possible, standing in a room with no stimulus, standing while something is played, and a performance. A quantity of motion is only comparable within one of them. A figure from a competition is lower partly because the people were trying. The harmonised layer in the Oslo Standstill Database carries `task_class` for this reason.
+
+### 1.1 The same session in StillStanding365
+
+This recording is day 348 of the 365-day daily-standstill project, deposited as the StillStanding365 collection (StillStanding365: a year of daily standstill, single-subject, multimodal), a separate record in the Oslo Standstill Database on Zenodo. Day 348 of 2023 is 14 December; that day's log reads "Interesting to stand with fNIRS cap on", and the project's public post for the day places it "in a behavioral lab at RITMO, listening to the ventilation noise while wearing an fNIRS cap measuring my brain activity."
+
+So that this record can be used on its own, the same session's other data types are copied in under `session_data/`, alongside the day's log and the relevant data dictionaries. Nothing here needs the StillStanding365 deposit to be interpretable, though that deposit remains the canonical home for all 365 days.
+
+- **`session_data/phone_348_raw.tsv`**---Chest-worn smartphone IMU (Samsung S23), as logged: accelerometer `gF*` (in g), fused linear acceleration `a*`, gyroscope, magnetometer, pressure, orientation. Rate: per channel; see below. - **`session_data/watch_348.tsv`**---Polar wrist heart rate and skin temperature. Rate: 1 Hz. - **`session_data/audio_348.tsv`**---Non-identifying acoustic-environment features from the ambisonic recorder. Rate: 1 Hz. - **`session_data/audio_gopro_348.tsv`**---The same features from the GoPro's own microphone, an independent capture. Rate: 1 Hz. - **`session_data/video_348.tsv`**---Non-identifying visual-environment features (luminance, frame-difference motion) from the 360° video. Rate: 1 Hz. - **`metadata/session_log_348.tsv`**---The day's diary row: location, body/mind/stillness self-ratings, free-text notes. - **`metadata/phone_data_dictionary.tsv`, `watch_data_dictionary.tsv`**---Column documentation for the two sensor files.
+
+## 2. How it was recorded
+
+Four instruments were on or around the body, and the record documents all of them in `metadata/sensor_provenance.tsv`.
+
+- **Artinis Brite, two probes (25054, 25055), forehead**---24 fNIRS channels as O2Hb/HHb at 75 Hz, plus a 6-axis IMU on each probe. - **GoPro Max (tripod facing the participant)**---The two .360 hemispheres in equi-angular cubemap layout, 4096 x 1344 per stream at 25 fps; source of the deposited video and of the visual-environment features, and its own microphone gives the alternative acoustic features. - **Zoom H3-VR (mounted inverted directly beneath the GoPro Max)**---4-channel ambisonic audio, AmbiX, 48 kHz, 24-bit. - **Samsung Galaxy S23 (chest strap, in a soft pouch)**---Torso micromotion, logged with *Physics Toolbox Sensor Suite* (Vieyra Software) to a plain `.tsv`: accelerometer `gF*` at about 51 Hz, fused linear acceleration `a*`, gyroscope and magnetometer at about 15 Hz, each written on its own rows. - **Polar watch (wrist)**---Heart rate and skin temperature at 1 Hz.
+
+Two consequences of the camera and recorder sharing a tripod are worth knowing. The two audio streams are near-co-located, a few centimetres apart vertically, which is why their features track each other closely. And the camera body sits immediately above the microphone capsules and shadows the upper hemisphere, so elevation estimates from the ambisonic recording are unreliable above the horizon while horizontal azimuth is not affected in the same way.
+
+### 2.1 Absolute time, and the second IMU
+
+The time series carries an absolute clock. `25054_TimeStampHi * 65536 + 25054_TimeStampLo` gives Unix seconds in UTC, with `25054_TimeStampMs` for the sub-second part. At the first sample this decodes to [screened] 09:47:28 UTC, which matches the documented start of measurement to within a second. The second probe's timestamp columns agree. This means the fNIRS can be placed on a wall clock directly, without relying on the synchronisation clap or on signal-based alignment.
+
+Both probes also carry a working 6-axis IMU. Probe 25054 is frontal and is the one used in the published analysis; probe 25055's accelerometer and gyroscope are present and populated as well, giving a second head-mounted measurement point that has not yet been exploited.
+
+## 3. What is in the record
+
+``` fNIRS/ ├── README.md ├── session_av/ raw audio and video for this session: video_fullbody_348.mp4, video_face_348.mp4, │ audio_ambisonic_348.wav (4-ch AmbiX), the two sync claps, and its own README │ on channel order and on what the claps do and do not align ├── session_data/ the same session's other data types, copied in so this record stands alone: │ phone_348_raw.tsv (chest IMU, per-channel rates), watch_348.tsv (HR + skin temp, 1 Hz), │ audio_348.tsv, audio_gopro_348.tsv, video_348.tsv (environment features, 1 Hz) ├── [screened]/ │ ├── timeseries_standstill_348.tsv the full time-series (open TSV) — 54 931 samples @ 75 Hz, named columns │ └── channel_legend.txt original OxySoft export header, kept for provenance. │ NOT a legend for the deposited file — see below ├── montage/ 9 optode-placement images (lateral, dorsal, frontodorsal, posterior, top) ├── metadata/ sensor_provenance.tsv (all five instruments) + channel_map.tsv (all 124 columns) │ + [screened]_dictionary.tsv + session_log_348.tsv (the day's diary row) │ + phone/watch/environment-feature data dictionaries │ + analysis_windows.tsv (the settled window for each time-series; see §4) ├── code/self_check.py verifies this record against itself; run it first, see below ├── LICENSE.txt CC BY 4.0 (data) ├── CITATION.cff, .zenodo.json └── SHA256SUMS.txt ```
+
+### 3.1 Reading the time-series The time-series is a plain `.tsv` (`timeseries_standstill_348.tsv`): 54 931 rows (samples @ 75 Hz), one named column each, `sample_index`, the 96 fNIRS channels (their `Rx–Tx O2Hb/HHb` names), `ACC_{X,Y,Z}_25054_mg` (accelerometer, milli-g; the Z axis ≈ gravity), and `GYR_{X,Y,Z}_25054` (gyroscope), plus the second probe's channels. `metadata/channel_map.tsv` gives the full index→name map for all 124 columns. The TSV was exported from the proprietary OxySoft data; the raw Artinis `.oxy5` + `.oxyproj`, a redundant `.xlsx` copy, and a 62 MB non-text `.txt` export are archived separately, available on request but not needed to use the data.
+
+### 3.2 On `[screened]/channel_legend.txt`
+
+This is the header of the original OxySoft export, kept for provenance. It is *not* a legend for the deposited time-series and must not be used as one: it came from a different, ten-sample export, its indices run only to 104 where the deposited file has 124 columns, and its lines 177–186 are a data block rather than name definitions. Its `Start of measurement` stamp, [screened] 10:47:29.300, is local CET (09:47:29.3 UTC).
+
+Use `metadata/channel_map.tsv`. It is generated from the deposited file and its `column_name` values match that file exactly, in order.
+
+Column dictionaries. 9 column dictionaries sit in `metadata/`, each named for the table or folder it documents, `*_dictionary.tsv`, one row per column with its description, and a unit and type where the column has them. They are the machine-readable half of this page: where a table has no dictionary of its own, its columns are described here in prose.
+
+## 4. Using this record
+
+Five things decide whether a figure from this record means anything. None is visible from the file names.
+
+**Skip the first 180 seconds.** The recording opens with about three minutes of settling while the cap was fitted and its position found. Head quantity of motion in 60 s blocks reads 279.6, 182.9 and 69.0 mm/s across those three minutes, then 6.2, 7.6 and 7.2 mm/s, and is flat for the rest of the file. Computed over the whole file it reads 58.4 mm/s, 7.8 times the settled value. `metadata/analysis_windows.tsv` gives a measured standstill window for each time-series here, and the fNIRS row is stated from an origin 180 s into the recording rather than from its first sample: its `duration_s` is 552.9 s where the file runs 732.9, and its window of 0 to 528 s is 180 to 708 s on the file's own clock. Add the 180 s before applying it, or apply the 180 s above directly. The phone row is stated on the phone file's own clock and needs no offset.
+
+**The three clocks are not the same length, and one is offset.** The fNIRS runs 732 s, the chest phone 604 s, the audio and video 500 s. The fNIRS and the phone have no shared clock: phone t = 0 corresponds to 134 s in the fNIRS recording, measured from the signals themselves (§5). The media in `session_av/` were trimmed between the two synchronisation claps and have their own origin, described in `session_av/README.md`.
+
+**Do not use this recording for neural inference without systemic correction.** There are no short-separation channels, so the scalp and systemic component cannot be regressed out, and in this recording the optical signal carries a large cardiac pulsation. §6 says what the montage does and does not allow, with the numbers.
+
+Two more, if you are working with the phone: use `gFx/gFy/gFz`, the accelerometer, not `ax/ay/az`, and the file is an interleaved log where each channel advances at its own rate. §5 explains why it matters and `metadata/phone_data_dictionary.tsv` documents every column.
+
+```python import pandas as pd, numpy as np
+
+nirs = pd.read_csv("[screened]/timeseries_standstill_348.tsv", sep="\t") # 54 931 rows, 75 Hz fs = 75.0 settled = nirs.iloc[int(180 * fs):int(594 * fs)] # the window used below
+
+# head acceleration, milli-g -> m/s^2 head = np.array([settled[f"ACC_{a}_25054_mg"].to_numpy(float) / 1000.0 * 9.80665 for a in "XYZ"])
+
+# the chest phone: accelerometer only, at its own rate, on the phone's clock p = pd.read_csv("session_data/phone_348_raw.tsv", sep="\t") t = p["time"].to_numpy(float) chest_window = (t >= 180 - 134) & (t <= 594 - 134) # 134 s clock offset chest = np.array([p[c].to_numpy(float)[chest_window] * 9.80665 for c in ("gFx", "gFy", "gFz")]) ```
+
+Then run `python code/self_check.py` from the record root. It verifies every file against `SHA256SUMS.txt` and checks the record against what this README claims, so a failed download and a misread claim look different.
+
+## 5. What the combined session shows
+
+Analysed together, this is one of the most densely instrumented standstills in the Oslo Standstill Database. What follows is what that yields. The full working is held with the project's analyses, which are not part of this record, and is described in the related paper.
+
+Four instruments, four physical principles, agreeing within 2 bpm: optical haemoglobin pulsation at the forehead gives 82.0, ballistocardiac acceleration at the skull 82.0, ballistocardiac acceleration at the chest 82.0, and wrist photoplethysmography 84.0. Respiration agrees exactly between the chest phone and the O2Hb signal, both at 14.0 per minute.
+
+Quantity of motion depends on where the sensor sits, but by less than a first look suggests. Over the same 414 s of settled standstill, at the database's standard band of 0.2–5 Hz, the head reads 7.52 mm/s from one fNIRS probe and 8.06 from the other, while the chest phone reads 7.17 mm/s. Averaged over the two probes the head moves 1.09 times as much as the chest, which is the direction the inverted-pendulum geometry predicts, the head being farthest from the ankle pivot, but a shallow gradient rather than a steep one. Head and chest are treated identically: each axis is detrended with a 4 s Savitzky-Golay filter before the band-pass, so neither carries gravity or slow tilt.
+
+The two head probes track each other closely: r = +0.966 on a 1 s timescale and +0.954 at the full 25 Hz. The chest follows them too, but less tightly: r = +0.653 and +0.666 against the two probes at the 1 s timescale, and +0.572 and +0.576 at 25 Hz. So the torso and the head are coupled at the postural timescale without being rigid: a shared sway that the head amplifies, not two independent bodies.
+
+The chest figure must be computed from the accelerometer, `gFx/gFy/gFz`, at its own rate of about 51 Hz. Computed instead from the fused `ax/ay/az` channel it reads 1.65 mm/s and the ratio inflates to 4.6. The fused channel is not the accelerometer: it combines accelerometer, gyroscope and magnetometer and advances at the gyroscope's rate of about 15 Hz, so most of the band is its own noise floor rather than the body. Any comparison of sensor placements is a comparison of channels first.
+
+The two recordings carry no shared clock, but they can be aligned from the signals themselves. Cross-correlating instantaneous cardiac frequency from the fNIRS against the chest phone gives a distinct lag of 134 s, the two heart-rate curves correlating r = 0.76 over 578 s of overlap. The band-limited speed envelopes cross-correlate at the same 134 s, r = 0.63 and 5.2 standard deviations above the background across lags from 100 to 170 s, so two independent signals agree on the offset.
+
+One caution for anyone using this recording: it opens with roughly three minutes of settling, while the cap was fitted and position found. Head QoM in 60 s blocks reads 279.6, 182.9 and 69.0 mm/s over the first three minutes and 6.2, 7.6 and 7.2 mm/s over the next three, stable thereafter. Analyses should start around 180 s. Computed naively over the whole recording, head QoM reads 58.4 mm/s, 7.8 times the settled value.
+
+## 6. Limits of this recording: systemic physiology and no short-separation channels
+
+This montage is all long channels. There is no short-separation channel anywhere in it, which `metadata/channel_map.tsv` and the optode images under `montage/` both show, so the scalp and systemic component that every fNIRS recording carries cannot be measured on its own and regressed out of the long channels here. That is a property of the montage rather than of the processing, and no choice made afterwards recovers it.
+
+What the deposited signal does show is a large cardiac pulsation. Over the settled 414 s window the O2Hb spectral peak at the heart rate stands 7622 times above the median of its band, against 257 for the chest accelerometer and 252 for the head accelerometer measured the same way; §5 gives the four instruments and the rates they agree on. Band-limiting the two accelerometers with the lower edge at 0.5 Hz and a notch at the measured heart rate takes the head from 7.5 to 2.2 mm/s and the chest from 6.7 to 2.7 mm/s. Those two compensated figures use a band of their own and are not comparable with the 0.2–5 Hz figures elsewhere in this README.
+
+So do not use this recording for neural inference without systemic correction. There is no short channel to correct against, and the physiological content of the signal is large. A correlation computed here between head motion and the fNIRS is a correlation between two measurements of the same cardiorespiratory physiology; it is not evidence of neurovascular coupling, and it is not gross motion either, since the participant was standing still. What the record supports instead is the cross-instrument comparison in §5: one heartbeat and one breath, seen by instruments that share no physics.
+
+## 7. Raw audio and video
+
+The session's raw audio and video are included, in `session_av/`. The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint.
+
+- **`video_fullbody_348.mp4`**---The author standing, cropped from the 360-degree capture. 636 x 1530, 25 fps, 500 s. The view for studying sway. - **`video_face_348.mp4`**---A 360 x 360 crop of the head from the same source, 25 fps, 500 s, re-encoded at high quality (x264 CRF 15) to add as little compression as possible. - **`audio_ambisonic_348.wav`**---First-order ambisonic audio, 4 channels, 48 kHz, 24-bit, 500 s, trimmed to match the video. - **`sync_clap_start_348.wav`, `sync_clap_end_348.wav`**---The two synchronisation claps that bracket the session. 5 s excerpts, 4-channel, with the transient about 2 s in.
+
+### 7.1 On the face video and rPPG
+
+The face crop is provided because remote photoplethysmography is an obvious thing to try on this recording, and because this session is unusually well suited to testing it: the pulse is independently measured here by four other instruments (see §5).
+
+### 7.2 On the ambisonic channel order
+
+The recording is AmbiX, not FuMa. The file's own BWF metadata names the tracks (`zTRK1=W`, `zTRK2=Y`, `zTRK3=Z`, `zTRK4=X`) and its coding history reads `Rec Mode=AmbiX; Mic Position=Upside Down`. Measuring per-channel energy agrees: channel index 2 is the quietest, which is where the vertical Z component sits in ACN ordering. The deposited file preserves that order, so decode it as W, Y, Z, X.
+
+Note that the mic was mounted inverted, directly beneath the GoPro. That is already compensated by the recorder's own Upside Down setting, so no additional axis flip should be applied. The camera body does, however, sit immediately above the capsules and shadows the upper hemisphere, so elevation estimates are unreliable above the horizon while horizontal azimuth is not affected in the same way.
+
+## 8. Related publications
+
+Jensenius, A. R., et al. (in preparation, 2026). *Physiology of standstill: respiration, cardiac coupling, and temperature.* --- the study this recording was made for.
+
+Jensenius, A. R., & Guo, J. (in preparation, 2026). *StillStanding365: a multimodal single-participant record of daily standstill micromotion across a year.* --- the data descriptor for the year-long series this session also belongs to (day 348).
+
+Both are unpublished at the time of deposit; check the DOI landing page for updated references.
+
+## 9. Ethics, license and citation - Single participant = the author, who recorded and is depositing these data. - Data: CC BY 4.0 (`LICENSE.txt`). Please cite as:
+
+> Jensenius, A. R. (2026). *fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU > (single recording)* (Version 1.4.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.21638584
+
+That is the concept DOI. Cite the version DOI shown on the Zenodo landing page instead if you need to pin a specific version.
+
+## 10. If you are holding an older copy of this record
+
+Zenodo keeps this record's version history, so it is not repeated here. One thing does need saying, because it cannot be seen from the files themselves.
+
+**Do not reuse figures from an older README; recompute from the deposited time series.** Several numbers in earlier versions were computed from the phone's fused `ax/ay/az` channel rather than its accelerometer, and that channel advances at about 15 Hz, so most of the band it was being asked about was its own noise floor. The quantities affected are the chest quantity of motion, the head-to-chest ratio and the clock offset between the two instruments; §4 and §5 give the current values and how they are computed. A copy older than 1.2.0 also carries a unit error in the chest figure, and one older than 1.3.0 computes motion over a different band. An older copy's §4 and §5 also give the settling profile as 184 → 41 → 4 mm/s and the whole-file head figure as 26 mm/s; the values now in §4 and §5 are the ones the deposited time series gives.
+
+**Three figures in §6 are withdrawn.** An older copy states an O2Hb-against-HHb correlation, a cardiac share of the frontal power, and a head-motion-against-fNIRS correlation, and names a paper in preparation as their source. All three are withdrawn and that paper is not being written. Do not reuse them or cite them. What §6 now states is measured from the deposited time series, and the conclusion it supports is unchanged: this montage has no short-separation channel, so the recording is not usable for neural inference without systemic correction.
+
+**One file changed name**, deliberately, so that a script written against the old one fails rather than silently reading something different: `session_data/phone_348.tsv` is now `session_data/phone_348_raw.tsv`. The old file was resampled onto a uniform 100 Hz grid that no sensor in it produced, and trimmed to 480 s; the new one is the log as written, each channel at its own rate, over the full 604.5 s. Both share the same `t = 0` to within 0.04 s, so the analysis windows and the clock offset apply unchanged.
+
+## 11. Contact Alexander Refsum Jensenius, University of Oslo, [screened]
+
+## 12. How to cite this dataset
+
+Jensenius, A. R. (2026). *fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)*. Zenodo. https://doi.org/10.5281/zenodo.21638584
+
+That is the concept DOI, which always resolves to the latest version. Cite it rather than a version DOI unless you need to pin the exact files you used. `CITATION.cff` beside this file carries the same reference in machine-readable form.

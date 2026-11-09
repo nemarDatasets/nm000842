@@ -90,3 +90,20 @@ Acquisition facts that the recording files do not state, with where each value c
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
+
+## Paper and verification
+
+- Repository record: Jensenius, Alexander Refsum (first author) (2026). fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording). https://doi.org/10.5281/zenodo.21964830
+- Association with this dataset: no-paper (data statement: Zenodo record 10.5281/zenodo.21964830 with its README (single standstill recording, Artinis Brite + head IMU); the series' data descriptor is in [...]; N: single participant / deposit Current exact main: 1 subjects; nirs1, motion2; task: 12-minute standstill / deposit Current tasks {"standstill": 1}; device: Artinis Brite, two probes, 24 channels, 75 Hz, no short channels / deposit Current NIRS metadata: {"Manufacturer": null, "ManufacturersModelName": null, [...]; authors: Jensenius A. R. / deposit Authors: Jensenius, Alexander Refsum).
+- Checked against this deposit at commit 3671dc047738 (facts-lane match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
+- Copy in this deposit: sourcedata/paper/10.5281_zenodo.21964830.txt (CC-BY; see sourcedata/paper/LICENSE.txt).
+- Agrees (2): device.sampling_rate_hz (75); participants.n (1).
+- Filled in from the repository record (2): Manufacturer = Artinis in *_nirs.json (1 files) (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29); ManufacturersModelName = Brite in *_nirs.json (1 files) (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29; note: Brite frontal 24-channel montage, two probes).
+- Stated by the repository record, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (3): placement.holder (headband (two probes)); placement.regions (frontal cortex); device.short_separation (no).
+- Disagrees (3): placement.n_channels: deposit 48, repository record 24; placement.n_sources: deposit 48, repository record 40; placement.n_detectors: deposit 48, repository record 16. The data were kept; see Known issues.
+
+## Known issues
+
+- Paper/report check, placement.n_channels: the repository record states 24 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29); the deposited data show 48. The data were kept as released (raw data are the reference).
+- Paper/report check, placement.n_sources: the repository record states 40 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48 (match note: as stated in the README (counts over the two probes)). The data were kept as released (raw data are the reference).
+- Paper/report check, placement.n_detectors: the repository record states 16 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48. The data were kept as released (raw data are the reference).

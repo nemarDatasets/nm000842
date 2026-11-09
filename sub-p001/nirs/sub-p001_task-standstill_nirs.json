@@ -48,5 +48,7 @@
       "Source": "fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt",
       "Quote": "Optode distance (mm): 35.00 30.00 ... DPF: 6.00 6.00"
     }
-  }
+  },
+  "Manufacturer": "Artinis",
+  "ManufacturersModelName": "Brite"
 }
