@@ -2,7 +2,7 @@
 
 - Repository record: Jensenius, Alexander Refsum (first author) (2026). fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording). https://doi.org/10.5281/zenodo.21964830
 - Association: no-paper (data statement: Zenodo record 10.5281/zenodo.21964830 with its README (single standstill recording, Artinis Brite + head IMU); the series' data descriptor is in [...]; N: single participant / deposit Current exact main: 1 subjects; nirs1, motion2; task: 12-minute standstill / deposit Current tasks {"standstill": 1}; device: Artinis Brite, two probes, 24 channels, 75 Hz, no short channels / deposit Current NIRS metadata: {"Manufacturer": null, "ManufacturersModelName": null, [...]; authors: Jensenius A. R. / deposit Authors: Jensenius, Alexander Refsum).
-- Match made by the facts lane against commit 3671dc047738342f7400b72a2a502ddb8d2003f2; written into the deposit by the paperenrich writer lane (subagent 9150a19c).
+- Checked against commit 3671dc047738 of this dataset.
 - Licence of the copy used: CC-BY.
 - Quotes are verbatim from the paper/report; quotes that the privacy screen flags are withheld (source/page kept).
 - Verdicts: agree = same value; fill = stated by the paper/report, missing in the deposit; disagree = different value (the data are kept; see README Known issues).
