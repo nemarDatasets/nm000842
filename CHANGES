@@ -1,3 +1,6 @@
+1.0.6
+  - code/review/conv_subject_map.tsv moved to sourcedata/subject_map.tsv (participant-code mapping only in sourcedata).
+
 1.0.5
   - Name changed to "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)" (was "Frontal fNIRS with head motion during standing still (Jensenius 2026)")
   - GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve
