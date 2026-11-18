@@ -1,3 +1,7 @@
+1.0.7
+  - README: the 'private copy, not for publication' wording replaced; the licence of the source permits redistribution.
+  - dataset_description.json: GeneratedBy no longer describes the conversion as made for a private copy.
+
 1.0.6
   - code/review/conv_subject_map.tsv moved to sourcedata/subject_map.tsv (participant-code mapping only in sourcedata).
 
