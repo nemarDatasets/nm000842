@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)",
-  "description": "A single 12-minute standstill recording from one participant, collected with an Artinis Brite frontal fNIRS headband (24 channels of oxygenated and deoxygenated hemoglobin concentration, 75 Hz) and its built-in 6-axis head IMU on the same clock. This is a BIDS-NIRS (SNIRF) conversion of a public Zenodo release. Head motion recordings are included alongside the fNIRS data.",
-  "methods_description": "Recorded in December 2023 with an Artinis Brite frontal headband with two probes, 24 channels at 75 Hz, nominal wavelengths 760 and 850 nm, and exported from OxySoft. The head IMU was logged synchronously. Hemoglobin concentration tables were converted to SNIRF without filtering, resampling or rescaling.",
+  "description": "A single 12-minute standstill recording of frontal functional near-infrared spectroscopy (fNIRS) from one participant, acquired with an Artinis Brite headband (24 O2Hb/HHb channels, 75 Hz). A synchronous 6-axis head IMU was logged on the same clock, and motion data from a chest phone IMU is also included. The data are converted to BIDS-NIRS (SNIRF) from a public Zenodo release.",
+  "methods_description": "Recording made in December 2023 with an Artinis Brite frontal fNIRS headband with two probes (24 channels, 75 Hz, nominal wavelengths 760 and 850 nm) and its built-in IMU, logged on the same clock. Hemoglobin concentration tables exported from OxySoft were converted to SNIRF 1.1 without filtering, resampling, or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -21,7 +21,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Near-infrared spectroscopy"
+      "term": "near-infrared spectroscopy"
     },
     {
       "term": "head motion"
@@ -33,7 +33,7 @@
       "term": "standstill"
     },
     {
-      "term": "hemoglobin"
+      "term": "hemoglobin concentration"
     }
   ],
   "related_identifiers": [
@@ -78,5 +78,5 @@
     ".tsv",
     ".txt"
   ],
-  "source_hash": "d29fca93167186c7bc70f26cc3c6e7669eef691d10579faeecf351573e7b755d"
+  "source_hash": "47c69383d064800d0a42a61242f8e9144a00c8cdbb8612a29e3740f0c62b7f5f"
 }
