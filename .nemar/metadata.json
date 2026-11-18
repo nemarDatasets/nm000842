@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)",
-  "description": "A single 12-minute standstill recording from one participant, acquired with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis head IMU logged on the same clock. The data are converted to BIDS-NIRS (SNIRF) and include head and chest motion recordings alongside hemoglobin concentration time series. It is a NEMAR copy of a public Zenodo release.",
-  "methods_description": "Recorded in December 2023 with an Artinis Brite frontal fNIRS system (two probes, 24 channels, nominal wavelengths 760 and 850 nm) at 75 Hz, with simultaneous head IMU acceleration and gyroscope data. OxySoft hemoglobin concentration exports were converted to SNIRF 1.1 without filtering, resampling, or rescaling.",
+  "description": "A single 12-minute standstill recording from one participant, acquired with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis head IMU logged on the same clock. This is a BIDS-NIRS (SNIRF) conversion of a public Zenodo release. It also includes head and chest motion recordings, and is suited to studying the relation between frontal hemodynamics and head motion during quiet standing.",
+  "methods_description": "Recorded in December 2023 with an Artinis Brite frontal fNIRS system (two probes, 24 channels, nominal wavelengths 760 and 850 nm, 75 Hz) and exported from OxySoft as a table. Hemoglobin concentration channels were written to SNIRF without filtering or resampling. Head IMU (accelerometer and gyroscope) data and chest phone IMU data were added as motion recordings.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -24,19 +24,19 @@
       "term": "near-infrared spectroscopy"
     },
     {
-      "term": "inertial measurement unit"
+      "term": "head motion"
     },
     {
-      "term": "head motion"
+      "term": "inertial measurement unit"
     },
     {
       "term": "standstill"
     },
     {
-      "term": "Fetal Hemoglobin",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D005319"
+      "term": "frontal cortex"
+    },
+    {
+      "term": "BIDS-NIRS"
     }
   ],
   "related_identifiers": [
@@ -81,5 +81,5 @@
     ".tsv",
     ".txt"
   ],
-  "source_hash": "e23c358c91724344a199064763660f8e587a2f1b7002478dbfb3cbaa420c5705"
+  "source_hash": "909b7da05585897d29ad0b3517757c0d4b7ea331c09ab055c7316a7cd3674cea"
 }
