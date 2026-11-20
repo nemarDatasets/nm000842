@@ -1,3 +1,6 @@
+1.0.10
+  - Subject map removed for privacy; BIDS labels are unchanged.
+
 1.0.9
   - sourcedata/LICENCE-source.txt: removed the note that this copy is private and not a redistribution; the licence of the source permits redistribution
 

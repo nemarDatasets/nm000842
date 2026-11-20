@@ -107,3 +107,5 @@ Acquisition facts that the recording files do not state, with where each value c
 - Paper/report check, placement.n_channels: the repository record states 24 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29); the deposited data show 48. The data were kept as released (raw data are the reference).
 - Paper/report check, placement.n_sources: the repository record states 40 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48 (match note: as stated in the README (counts over the two probes)). The data were kept as released (raw data are the reference).
 - Paper/report check, placement.n_detectors: the repository record states 16 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48. The data were kept as released (raw data are the reference).
+
+Subject map removed for privacy; BIDS labels are unchanged.
