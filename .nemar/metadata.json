@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)",
-  "description": "A single 12-minute standstill recording from one participant, acquired with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis head IMU logged on the same clock. This is a BIDS-NIRS (SNIRF) conversion of a public Zenodo release. It also includes head and chest motion recordings, and is suited to studying the relation between frontal hemodynamics and head motion during quiet standing.",
-  "methods_description": "Recorded in December 2023 with an Artinis Brite frontal fNIRS system (two probes, 24 channels, nominal wavelengths 760 and 850 nm, 75 Hz) and exported from OxySoft as a table. Hemoglobin concentration channels were written to SNIRF without filtering or resampling. Head IMU (accelerometer and gyroscope) data and chest phone IMU data were added as motion recordings.",
+  "description": "A single 12-minute standstill recording from one participant, acquired with an Artinis Brite frontal fNIRS headband (24 channels, O2Hb/HHb, 75 Hz) together with synchronous head IMU motion data on the same clock. This NEMAR copy converts the original Zenodo release to BIDS-NIRS (SNIRF), with hemoglobin concentration channels and added motion recordings.",
+  "methods_description": "Recording made in December 2023 with an Artinis Brite frontal fNIRS system (two probes, 24 channels, nominal wavelengths 760 and 850 nm, 75 Hz) and its built-in 6-axis IMU. Data were exported from OxySoft as tables and converted to SNIRF 1.1 without filtering, resampling, or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -36,7 +36,7 @@
       "term": "frontal cortex"
     },
     {
-      "term": "BIDS-NIRS"
+      "term": "hemoglobin"
     }
   ],
   "related_identifiers": [
@@ -81,5 +81,5 @@
     ".tsv",
     ".txt"
   ],
-  "source_hash": "909b7da05585897d29ad0b3517757c0d4b7ea331c09ab055c7316a7cd3674cea"
+  "source_hash": "eaa4456f4b7c90e4d4da5b84208a59a55a2d1716e83eea98de4f996b4acf0f06"
 }
