@@ -1,5 +1,5 @@
 {
-  "Name": "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)",
+  "Name": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
   "BIDSVersion": "1.10.0",
   "DatasetType": "raw",
   "License": "CC-BY-4.0",
