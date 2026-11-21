@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)",
-  "description": "A single 12-minute standstill recording from one participant, acquired with an Artinis Brite frontal fNIRS headband (24 channels, O2Hb/HHb, 75 Hz) together with synchronous head IMU motion data on the same clock. This NEMAR copy converts the original Zenodo release to BIDS-NIRS (SNIRF), with hemoglobin concentration channels and added motion recordings.",
-  "methods_description": "Recording made in December 2023 with an Artinis Brite frontal fNIRS system (two probes, 24 channels, nominal wavelengths 760 and 850 nm, 75 Hz) and its built-in 6-axis IMU. Data were exported from OxySoft as tables and converted to SNIRF 1.1 without filtering, resampling, or rescaling.",
+  "description": "A single 12-minute standstill recording from one participant, acquired with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz). Head motion was logged on the same clock by the built-in 6-axis IMU. This copy is converted to BIDS-NIRS (SNIRF) and includes the head and chest IMU motion recordings.",
+  "methods_description": "Recording with an Artinis Brite frontal headband with two probes (24 channels, nominal wavelengths 760 and 850 nm) at 75 Hz. The OxySoft export contains hemoglobin concentration columns (O2Hb/HHb) and head IMU data. The tables were converted to SNIRF 1.1 without filtering, resampling, cropping or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -33,10 +33,7 @@
       "term": "standstill"
     },
     {
-      "term": "frontal cortex"
-    },
-    {
-      "term": "hemoglobin"
+      "term": "hemoglobin concentration"
     }
   ],
   "related_identifiers": [
