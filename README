@@ -109,3 +109,7 @@ Acquisition facts that the recording files do not state, with where each value c
 - Paper/report check, placement.n_detectors: the repository record states 16 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48. The data were kept as released (raw data are the reference).
 
 Subject map removed for privacy; BIDS labels are unchanged.
+
+## Ethics
+
+Single-subject **author self-recording** (no third-party human subjects; exempt from third-party IRB/privacy constraints). Quoted verbatim from the source Zenodo release `README.md` (https://doi.org/10.5281/zenodo.21964830, Section 7 & Section 9 *Ethics, license and citation*): "Single participant = the author, who recorded and is depositing these data." and "The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint."

@@ -1,3 +1,6 @@
+1.0.11 2026-11-25
+  - Documented verified author self-recording status (sole participant is dataset author Alexander Refsum Jensenius; no third-party human subjects) verbatim from Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9) in EthicsApprovals and README Ethics section.
+
 1.0.10
   - Subject map removed for privacy; BIDS labels are unchanged.
 
