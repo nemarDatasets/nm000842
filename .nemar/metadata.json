@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single 12-minute standstill recording acquired with an Artinis Brite frontal fNIRS headband (24 channels, O2Hb/HHb, 75 Hz) together with synchronous head IMU motion data logged on the same clock. This copy is a BIDS-NIRS (SNIRF) conversion of a public Zenodo release, with the head IMU motion recordings added.",
-  "methods_description": "Recording made in December 2023 with an Artinis Brite frontal fNIRS system (two probes, 24 channels each, nominal wavelengths 760 and 850 nm) sampled at 75 Hz. A built-in 6-axis IMU was logged on the same clock. Hemoglobin concentration tables exported from OxySoft were converted to SNIRF 1.1 without filtering or resampling.",
+  "description": "A single 12-minute standstill recording acquired with an Artinis Brite frontal fNIRS headband (24 channels of oxygenated and deoxygenated hemoglobin concentration, 75 Hz) together with synchronous head IMU motion data on the same clock. The recording comes from a single participant, the dataset author, and was made in a closed behavioural lab at RITMO. This copy is converted to BIDS-NIRS (SNIRF) and includes motion recordings, with no signal filtering, resampling or rescaling.",
+  "methods_description": "Recorded in December 2023 with an Artinis Brite frontal headband (two probes, 24 channels per probe layout, nominal wavelengths 760 and 850 nm) sampled at 75 Hz, with the built-in 6-axis IMU logged on the same clock. OxySoft export tables were converted to SNIRF 1.1 as processed HbO/HbR channels, with values unchanged.",
   "license": "CC-BY-4.0",
   "dataset_type": "raw",
   "authors": {
@@ -30,10 +30,13 @@
       "term": "standstill"
     },
     {
-      "term": "hemoglobin"
+      "term": "hemoglobin concentration"
     },
     {
       "term": "frontal cortex"
+    },
+    {
+      "term": "BIDS-NIRS"
     }
   ],
   "related_identifiers": [
@@ -76,7 +79,8 @@
     ".sh",
     ".snirf",
     ".tsv",
-    ".txt"
+    ".txt",
+    ".yml"
   ],
-  "source_hash": "ff39146d60e1ffa4659280133c06a722e7b9f50919d020c15e680c6ccf0d5682"
+  "source_hash": "321c81cb6fe1c36f59ec8df0dea76a6b6170c19e4e9708ceb8f6aa7ea36e19fb"
 }
