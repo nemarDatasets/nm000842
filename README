@@ -1,7 +1,9 @@
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
 NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
-
+## Dataset type: derivative
+- dataset_description.json says DatasetType "derivative" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.
+- The associated paper (text copy in sourcedata/paper/10.5281_zenodo.21964830.txt) says: "The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw and project files are included as the authoritative source." Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables.
 ## Original description (repository metadata, shortened)
 
 A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis IMU logged on the same clock. The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw [...]

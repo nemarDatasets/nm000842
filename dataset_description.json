@@ -1,7 +1,7 @@
 {
   "Name": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
   "BIDSVersion": "1.10.0",
-  "DatasetType": "raw",
+  "DatasetType": "derivative",
   "License": "CC-BY-4.0",
   "Authors": [
     "Jensenius, Alexander Refsum"
@@ -11,6 +11,10 @@
     "https://zenodo.org/doi/10.5281/zenodo.21638584"
   ],
   "GeneratedBy": [
+    {
+      "Name": "Depositor processing (as released)",
+      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The associated paper (text copy in sourcedata/paper/10.5281_zenodo.21964830.txt) says: \"The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw and project files are included as the authoritative source.\" Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables."
+    },
     {
       "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
       "Version": "518b640682",
@@ -32,7 +36,7 @@
   ],
   "HowToAcknowledge": "Please cite the original data release (see SourceDatasets).",
   "DatasetVersion": "1.0.2",
-  "Version": "1.0.11",
+  "Version": "1.0.12",
   "EthicsApprovals": [
     "Exempt / author self-recording (no third-party human participants): sole participant is the dataset author (Alexander Refsum Jensenius, University of Oslo / RITMO). Quoted verbatim from source Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9 'Ethics, license and citation'): \"Single participant = the author, who recorded and is depositing these data. ... The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint.\""
   ]
