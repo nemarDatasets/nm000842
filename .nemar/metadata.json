@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single 12-minute standstill recording from one participant (the author), acquired with an Artinis Brite frontal fNIRS headband (24 channels, 75 Hz) and its built-in 6-axis head IMU on a shared clock. This BIDS-NIRS (SNIRF) copy holds oxygenated and deoxygenated haemoglobin concentration changes, and no raw light intensities. It also includes head and chest motion recordings from the same public release.",
-  "methods_description": "Recording made in a closed behavioural lab at RITMO in December 2023 with an Artinis Brite frontal headband (two probes, 24 O2Hb/HHb channels, 75 Hz) and its built-in IMU logged on the same clock. Source-released HbO/HbR tables were converted unchanged to SNIRF 1.1 with nominal wavelengths of 760 and 850 nm.",
+  "description": "A single 12-minute standstill recording from one participant (the author) using an Artinis Brite frontal fNIRS headband with 24 oxygenated and deoxygenated haemoglobin channels sampled at 75 Hz. A built-in 6-axis head IMU was logged on the same clock, and a chest phone IMU is also included. This BIDS-NIRS (SNIRF) copy holds HbO/HbR concentration changes rather than raw light intensities, converted unchanged from the public Zenodo release.",
+  "methods_description": "Recording made in December 2023 in a closed behavioural lab at RITMO with an Artinis Brite frontal headband (two probes, 24 channels, nominal wavelengths 760 and 850 nm) and OxySoft acquisition at 75 Hz. The built-in IMU was logged on the same clock. Hemoglobin concentration tables were converted to SNIRF 1.1 without filtering, resampling, cropping or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -30,7 +30,7 @@
       "term": "standstill"
     },
     {
-      "term": "haemoglobin concentration"
+      "term": "hemoglobin concentration"
     },
     {
       "term": "head motion"
@@ -79,5 +79,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "07f613c9b9358002eb9cf8ac176aaaaee95ee82286e2fe1181d2be372d8e6e83"
+  "source_hash": "c6f14fb80f3ff0bcf2680e6d4073441f02c9dc1312e3ea5e7cc5276395f5a557"
 }
