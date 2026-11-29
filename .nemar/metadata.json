@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single 12-minute standstill recording from one participant (the author) using an Artinis Brite frontal fNIRS headband with 24 oxygenated and deoxygenated haemoglobin channels sampled at 75 Hz. A built-in 6-axis head IMU was logged on the same clock, and a chest phone IMU is also included. This BIDS-NIRS (SNIRF) copy holds HbO/HbR concentration changes rather than raw light intensities, converted unchanged from the public Zenodo release.",
-  "methods_description": "Recording made in December 2023 in a closed behavioural lab at RITMO with an Artinis Brite frontal headband (two probes, 24 channels, nominal wavelengths 760 and 850 nm) and OxySoft acquisition at 75 Hz. The built-in IMU was logged on the same clock. Hemoglobin concentration tables were converted to SNIRF 1.1 without filtering, resampling, cropping or rescaling.",
+  "description": "A single 12-minute standstill recording from one participant (the author) using an Artinis Brite frontal fNIRS headband with 24 oxygenated/deoxygenated haemoglobin channels sampled at 75 Hz. A built-in 6-axis head IMU was logged on the same clock. This BIDS-NIRS (SNIRF) copy holds HbO/HbR concentration changes and head motion data, converted unchanged from the public Zenodo release.",
+  "methods_description": "Recording made in December 2023 in a closed behavioural lab at RITMO with an Artinis Brite frontal headband (two probes, 24 channels, nominal wavelengths 760 and 850 nm, 75 Hz) exported via OxySoft. Head IMU (accelerometer and gyroscope) was logged synchronously with the fNIRS signal. The participant stood still for about 12 minutes.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -30,10 +30,13 @@
       "term": "standstill"
     },
     {
-      "term": "hemoglobin concentration"
+      "term": "head motion"
     },
     {
-      "term": "head motion"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     }
   ],
   "related_identifiers": [
@@ -65,7 +68,7 @@
     "nirs"
   ],
   "sizes": [
-    "56.88 MB (8 files)"
+    "97.85 MB (9 files)"
   ],
   "formats": [
     ".cff",
@@ -79,5 +82,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "c6f14fb80f3ff0bcf2680e6d4073441f02c9dc1312e3ea5e7cc5276395f5a557"
+  "source_hash": "0a22ea44e204f9cffc002a9b99d7a0fe8d90ce762f8a393567212f7cf2ae061e"
 }
