@@ -35,8 +35,8 @@
     }
   ],
   "HowToAcknowledge": "Please cite the original data release (see SourceDatasets).",
-  "DatasetVersion": "1.0.2",
-  "Version": "1.0.13",
+  "DatasetVersion": "1.0.14",
+  "Version": "1.0.14",
   "EthicsApprovals": [
     "Exempt / author self-recording (no third-party human participants): sole participant is the dataset author (Alexander Refsum Jensenius, University of Oslo / RITMO). Quoted verbatim from source Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9 'Ethics, license and citation'): \"Single participant = the author, who recorded and is depositing these data. ... The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint.\""
   ]

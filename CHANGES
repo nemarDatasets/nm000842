@@ -1,48 +1,58 @@
+1.0.14 2026-11-29
+  - CHANGES rewritten in the BIDS layout: newest version first, one entry per version, each dated with the day it was first recorded in the repository history. No change description was removed.
+  - Name is "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)", the title of the upstream record (since 2026-11-21); the earlier entries that give another Name describe names no longer in use. README title set to match.
+  - Wording that described this copy as private or not for publication replaced with a plain statement of its source (CHANGES).
+  - Version and DatasetVersion in dataset_description.json set to 1.0.14.
+  - No data file changed.
+
 1.0.13 2026-11-28
   - SNIRF files: unknown optode positions stored as NaN instead of placeholder numbers.
   - No data value was changed; README and *_nirs.json sidecars document the above.
+
 1.0.12 2026-11-28
   - DatasetType set to derivative: the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. GeneratedBy now states what the source says about how the values were produced; README section 'Dataset type: derivative' added. No data file changed.
+
 1.0.11 2026-11-25
   - Documented verified author self-recording status (sole participant is dataset author Alexander Refsum Jensenius; no third-party human subjects) verbatim from Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9) in EthicsApprovals and README Ethics section.
 
-1.0.10
+1.0.10 2026-11-20
   - Subject map removed for privacy; BIDS labels are unchanged.
 
-1.0.9
+1.0.9 2026-11-18
   - sourcedata/LICENCE-source.txt: removed the note that this copy is private and not a redistribution; the licence of the source permits redistribution
 
-1.0.8
+1.0.8 2026-11-18
   - Version 1.0.8 recorded in dataset_description.json; root LICENSE added (official CC-BY-4.0 text).
 
-1.0.7
+1.0.7 2026-11-18
   - README: the 'private copy, not for publication' wording replaced; the licence of the source permits redistribution.
   - dataset_description.json: GeneratedBy no longer describes the conversion as made for a private copy.
 
-1.0.6
+1.0.6 2026-11-14
   - code/review/conv_subject_map.tsv moved to sourcedata/subject_map.tsv (participant-code mapping only in sourcedata).
 
-1.0.5
+1.0.5 2026-11-14
   - Name changed to "Frontal fNIRS and head motion during standing still in one participant (Jensenius 2026)" (was "Frontal fNIRS with head motion during standing still (Jensenius 2026)")
   - GeneratedBy CodeURL now points to the conversion code kept in this deposit (code/); the previous URL did not resolve
 
-1.0.4
+1.0.4 2026-11-13
   - Paper-match notes: internal tool names and local paths removed; no fact, value or verdict changed.
 
-1.0.3
+1.0.3 2026-11-09
   - Paper/report match (Bruno 2026-11-08): code/paper_match/ (match.json: the facts-lane match made against commit 3671dc047738; MATCH.md: fact by fact, deposit value, repository record value, verdict, quote, source/page) and the README section "Paper and verification".
   - sourcedata/paper/ added: 10.5281_zenodo.21964830.txt, LICENSE.txt (CC-BY).
   - *_nirs.json: Manufacturer, ManufacturersModelName added to 1 sidecar files (descriptive fields stated by the repository record); no value from the data changed.
   - README Known issues: 3 disagreement(s) between the repository record and the data recorded; the data were kept.
   - code/facts.json: facts from the paper/report appended with their provenance.
 
-1.0.2
+1.0.2 2026-11-08
   - Added motion: the headband IMU of both probes (tracksys-brite, same rows as the fNIRS samples) and the chest phone IMU of the same session (tracksys-phone, own clock, documented 134 s offset) under sub-p001/motion/; code/modalities/ (converter and report); README section 'Motion (added to this copy)'; dataset_description GeneratedBy entry for the conversion.
-1.0.1
+
+1.0.1 2026-11-05
   - sourcedata/ added: the original release files exactly as downloaded (4 files, 42,365 bytes; 1 left out by the privacy screen), with sha256/md5 manifest, repository checksum checks, licence and retrieval notes (sourcedata/README).
   - code/ added: converter snapshot 518b640682, dataset config, census inputs, run.sh, gate/QC scripts, review and gate reports.
   - code/qc/ added: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
   - code/processing/ added: config.py (MNE-BIDS-Pipeline-style settings for this dataset) and fnirs_pipeline.py: one command (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`) runs optical density, scalp-coupling index, TDDR, Beer-Lambert law, band-pass, epochs and evoked responses into derivatives/.
 
-1.0.0
-  - Initial private NEMAR copy.
+1.0.0 2026-11-05
+  - Initial NEMAR copy: BIDS-NIRS conversion of the public source release.
