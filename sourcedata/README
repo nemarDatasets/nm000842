@@ -1,12 +1,12 @@
 # sourcedata of this NEMAR copy
 
-## zenodo_21638584/: the original release, exactly as downloaded
+## zenodo_21638584/: the original release, as released by the source, except for the files listed as left out and the edits described in this README
 
 - Source: zenodo zenodo:21638584, DOI https://doi.org/10.5281/zenodo.21964830, URL https://zenodo.org/doi/10.5281/zenodo.21638584
 - Title (repository metadata): fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 - Retrieved: 2026-11-04T01:36:04Z by the fNIRS census downloader (files fetched from the repository API; the repository checksum of each file was checked at download where the repository publishes one).
 - Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode); see LICENCE-source.txt.
-- Files: 4 of 5 original files (42,365 of 667,430,402 bytes), same relative paths as released. Archives are kept as released (not unpacked).
+- Files: 4 of 5 original files (42,365 of 667,430,402 bytes), same relative paths as released.
 - Checksums: zenodo_21638584/MANIFEST.tsv lists path, bytes, sha256 and md5 of every included file and the repository checksum (match / n/a when the repository publishes none). Repository checksum checks: {"repo_checksum_md5_match": 5}.
 - Download receipts of our downloader (DONE, receipt.json, *.verified checksum files: 7 files) are not part of the release and are not included.
 

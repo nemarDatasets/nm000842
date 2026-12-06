@@ -30,13 +30,13 @@
   ],
   "SourceDatasets": [
     {
-      "DOI": "doi:10.5281/zenodo.21964830",
+      "DOI": "10.5281/zenodo.21964830",
       "URL": "https://zenodo.org/doi/10.5281/zenodo.21638584"
     }
   ],
-  "HowToAcknowledge": "Please cite the original data release (see SourceDatasets).",
-  "DatasetVersion": "1.0.16",
-  "Version": "1.0.16",
+  "HowToAcknowledge": "Please cite Jensenius, Alexander Refsum. \"fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)\". https://zenodo.org/doi/10.5281/zenodo.21638584, and this NEMAR deposit.",
+  "DatasetVersion": "1.0.17",
+  "Version": "1.0.17",
   "EthicsApprovals": [
     "Exempt / author self-recording (no third-party human participants): sole participant is the dataset author (Alexander Refsum Jensenius, University of Oslo / RITMO). Quoted verbatim from source Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9 'Ethics, license and citation'): \"Single participant = the author, who recorded and is depositing these data. ... The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint.\""
   ]

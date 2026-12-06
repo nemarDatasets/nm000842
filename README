@@ -8,6 +8,11 @@ NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SN
 
 A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis IMU logged on the same clock. The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw [...]
 
+
+## Citation and contact
+
+Jensenius, Alexander Refsum. "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)". https://zenodo.org/doi/10.5281/zenodo.21638584. This deposit is a signal-identical BIDS conversion of that release.
+
 ## Source
 
 - Repository: zenodo (zenodo:21638584)
@@ -16,6 +21,17 @@ A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal 
 - Creators (repository metadata): Jensenius, Alexander Refsum
 - Publication year: 2026
 - Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
+
+
+## Licence and ethics status (2026-12-06)
+
+- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
+- Ethics approvals recorded in dataset_description.json: Exempt / author self-recording (no third-party human participants): sole participant is the dataset author (Alexander Refsum Jensenius, University of Oslo / RITMO). Quoted verbatim from source Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9 'Ethics, license and citation'): "Single participant = the author, who recorded and is depositing these data. ... The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint.".
+
+
+## At a glance
+
+- 1 participant(s); 1 SNIRF recording(s); task(s): standstill; device (sidecar): Artinis Brite; sampling 75.0 Hz (conversion is signal-identical; details in Conversion below).
 
 ## Contents of this copy
 
@@ -87,7 +103,7 @@ Acquisition facts that the recording files do not state, with where each value c
 
 ## Source data, code and quality checks (version 1.0.1)
 
-- sourcedata/zenodo_21638584/: the original release files exactly as downloaded (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
+- sourcedata/zenodo_21638584/: the original release files as released by the source, except for the files listed as left out and the edits described in this README (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
 - code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
 - code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
 - code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
