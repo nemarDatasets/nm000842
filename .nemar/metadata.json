@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single 12-minute standstill recording from one participant (the author) using an Artinis Brite frontal fNIRS headband with 24 oxygenated and deoxygenated haemoglobin channels sampled at 75 Hz. A built-in 6-axis head IMU was logged on the same clock, and a chest phone IMU is also included. This BIDS-NIRS copy converts the released HbO/HbR concentration changes to SNIRF without altering the values.",
-  "methods_description": "Recorded in December 2023 in a closed behavioural lab at RITMO using an Artinis Brite frontal headband (two probes, 24 channels, nominal wavelengths 760 and 850 nm) at 75 Hz with OxySoft. The built-in IMU was logged synchronously. Haemoglobin concentration changes were exported as signal tables and converted to SNIRF 1.1 without filtering, resampling or rescaling.",
+  "description": "A single 12-minute standstill recording from one participant (the author) using an Artinis Brite frontal fNIRS headband with 24 oxygenated and deoxygenated haemoglobin channels sampled at 75 Hz. A built-in 6-axis head IMU was logged on the same clock. This NEMAR copy converts the public Zenodo release to BIDS-NIRS (SNIRF), with the haemoglobin concentration values left unchanged, and adds the motion recordings.",
+  "methods_description": "Frontal fNIRS was recorded with an Artinis Brite headband (two probes, 24 channels, 760 and 850 nm nominal wavelengths) at 75 Hz using OxySoft. The built-in IMU was logged on the same clock. The recording took place in a closed behavioural lab at RITMO. The exported HbO/HbR tables were converted to SNIRF without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,7 +21,10 @@
       "term": "fNIRS"
     },
     {
-      "term": "near-infrared spectroscopy"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "inertial measurement unit"
@@ -30,10 +33,13 @@
       "term": "standstill"
     },
     {
-      "term": "hemoglobin concentration"
+      "term": "head motion"
     },
     {
-      "term": "frontal cortex"
+      "term": "Hemoglobins",
+      "subject_scheme": "MeSH",
+      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D006454"
     }
   ],
   "related_identifiers": [
@@ -78,5 +84,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "94473cf3c867676c7c3270c7b05daf1ee9584e35b045ae45b9989c3ad2bbae2d"
+  "source_hash": "bd48691456206db328c1d182619e092278db88704d8e4f32124406f1014845ce"
 }
