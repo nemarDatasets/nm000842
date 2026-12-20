@@ -1,4 +1,4 @@
-"""fNIRS dataset -> paper linking: resolve, score, pick, fill from OA full text (Voyager Job; stdlib + common.http).
+"""fNIRS dataset -> paper linking: resolve, score, pick, fill from OA full text (batch job; stdlib + common.http).
 
     python3 papers_link.py link     -> R5/papers/{papers.resolved.jsonl, links.scored.jsonl}
     python3 papers_link.py fill     -> R5/papers/{fulltext/<pmcid|key>.json, fill.jsonl}
@@ -7,7 +7,7 @@
 Inputs: R5/papers/r1_repo.jsonl, r2_reverse.jsonl, r3_title.jsonl, r4_exa.jsonl (optional), R5/literature/leads.tsv,
 R5/extra/literature/leads.*.tsv (+papers.extra.jsonl), census paper_doi (gold / DataCite / text / title match),
 R5/verify/candidates.jsonl 'papers' (PMC ids from the literature harvest).
-Paper metadata: OpenAlex singleton GET /works/doi:<doi> (free; no search calls), fallback Crossref /works/<doi>,
+Paper metadata: OpenAlex singleton GET <PATH_TO_DATA>s/doi:<doi> (free; no search calls), fallback Crossref <PATH_TO_DATA>s/<doi>,
 Europe PMC for PMID/PMCID. Full text: Europe PMC fullTextXML (PMC OA subset), else the OpenAlex best OA location
 (landing HTML or PDF through pypdf when available).
 """
@@ -24,8 +24,8 @@ from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, '/work/py')
-sys.path.insert(0, os.path.join(os.environ.get('R5', '/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103'), 'papers', 'pylib'))  # vendored pypdf (pure python)
+sys.path.insert(0, '<PATH_TO_DATA>')
+sys.path.insert(0, os.path.join(os.environ.get('R5', '<PATH_TO_DATA>'), 'papers', 'pylib'))  # vendored pypdf (pure python)
 from common import CACHE, STATS, WORK, http, jget, log  # noqa: E402
 from papers_lib import (CENSUS, P, R5, author_overlap, clean_doi, is_data_doi, is_preprint_doi, jl, read_rows,  # noqa: E402
                         reconstruct_abstract, split_creators, title_sim, write_csv, DATA_JOURNALS)
@@ -34,7 +34,7 @@ import papers_extract as PX  # noqa: E402
 JOB = os.environ.get('JOB_NAME', 'local')
 OUTC = os.environ.get('CENSUS_OUT', CENSUS)
 os.makedirs(OUTC, exist_ok=True)
-MAILTO = 'b.aristimunha@gmail.com'
+MAILTO = 'contact at example dot org'
 FNIRS_RE = re.compile(r'fnirs|f-nirs|near[- ]infrared|\bnirs\b|optical topograph|diffuse optical|hemodynamic|haemodynamic|hyperscanning', re.I)
 
 STRONG_REL = re.compile(r'issupplementto|isdescribedby|isreferencedby|iscitedby|is-supplement|issupplementedby|article_doi|osf preprint|'
@@ -135,7 +135,7 @@ OA_SELECT = 'id,doi,display_name,publication_year,type,authorships,primary_locat
 
 
 def oa_get(doi):
-    st, js, d = jget(f'https://api.openalex.org/works/doi:{urllib.parse.quote(doi, safe="/")}?select={OA_SELECT}&mailto={MAILTO}', interval=0.15)
+    st, js, d = jget(f'https://api.openalex.org<PATH_TO_DATA>s/doi:{urllib.parse.quote(doi, safe="/")}?select={OA_SELECT}&mailto={MAILTO}', interval=0.15)
     return js if st == 200 and js and js.get('id') else None
 
 
@@ -147,7 +147,7 @@ def epmc_one(q):
 
 
 def crossref_get(doi):
-    st, js, _ = jget(f'https://api.crossref.org/works/{urllib.parse.quote(doi, safe="/")}?mailto={MAILTO}')
+    st, js, _ = jget(f'https://api.crossref.org<PATH_TO_DATA>s/{urllib.parse.quote(doi, safe="/")}?mailto={MAILTO}')
     return (js or {}).get('message') if st == 200 else None
 
 
@@ -162,7 +162,7 @@ def resolve(key, hint):
     elif kind == 'pmid':
         rec['pmid'] = val
     if kind == 'title':
-        st, js, _ = jget('https://api.crossref.org/works?rows=3&mailto=' + MAILTO + '&select=DOI,title&query.bibliographic=' + urllib.parse.quote(val))
+        st, js, _ = jget('https://api.crossref.org<PATH_TO_DATA>s?rows=3&mailto=' + MAILTO + '&select=DOI,title&query.bibliographic=' + urllib.parse.quote(val))
         for it in ((js or {}).get('message') or {}).get('items') or []:
             if title_sim(val, ' '.join(it.get('title') or [])) >= 0.9:
                 rec['doi'] = clean_doi(it.get('DOI'))
@@ -472,7 +472,7 @@ def get_fulltext(paper):
                 if os.path.exists(pc):
                     data = open(pc, 'rb').read()
                 else:
-                    req = urllib.request.Request(u, headers={'User-Agent': 'eegdash-fnirs500/0.1 (mailto:%s)' % MAILTO})
+                    req = urllib.request.Request(u, headers={'User-Agent': 'eegdash-conversion-tools/0.1 (mailto:%s)' % MAILTO})
                     time.sleep(1.0)
                     data = urllib.request.urlopen(req, timeout=40).read(40_000_000)
                     if data[:4] == b'%PDF':
@@ -768,7 +768,7 @@ def write_md(rows, out, lrows, S, conf, ev, by):
     bc = S['top_by_conf']
     a('# fNIRS census: dataset -> paper links')
     a('')
-    a(f"Built {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} by scripts/fnirs500/papers_link.py (branch fnirs-papers). Rows: {S['rows']}.")
+    a(f"Built {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} by scripts/conversion-tools/papers_link.py (branch fnirs-papers). Rows: {S['rows']}.")
     a('Files: `paper_links.csv` (every scored link: top + alternates, route, evidence, confidence, version), '
       '`fnirs_datasets_papers.csv` (census table + best link + *_paper values with provenance + conflicts), `papers_summary.json`.')
     a('')

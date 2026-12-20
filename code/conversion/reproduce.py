@@ -1,11 +1,11 @@
-"""Run fnirs_bids.convert with the bundled census inputs and sourcedata/ as the release root (enrich lane)."""
+"""Run bids_converter.convert with the bundled census inputs and sourcedata/ as the release root (enrich lane)."""
 import argparse, json, os, sys
 ap = argparse.ArgumentParser()
 for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--commit'):
     ap.add_argument(k, required=k not in ('--config',))
 a = ap.parse_args()
 sys.path.insert(0, os.getcwd())
-from fnirs_bids import convert as C
+from bids_converter import convert as C
 plan = json.load(open(os.path.join(a.inputs, 'plan_row.json')))
 row = json.load(open(os.path.join(a.inputs, 'census_row.json')))
 old = plan['local_path'].rstrip('/')

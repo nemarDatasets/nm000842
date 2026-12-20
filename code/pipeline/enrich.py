@@ -1,4 +1,4 @@
-"""Enrich a BIDS-NIRS NEMAR deposit with sourcedata/, code/, the OA paper and QC (Bruno 5 Nov 2026 10:52 UTC).
+"""Enrich a BIDS-NIRS NEMAR deposit with sourcedata/, code/, the OA paper and QC (dataset curator 5 Nov 2026 10:52 UTC).
 
 prepare  builds a stage directory for one dataset, read-only on the originals and on the deposited tree:
          - sourcedata/<repository>_<id>/<relpath>: every original file of the release, exactly as downloaded (same relative
@@ -23,8 +23,8 @@ commit   builds the new commit on top of origin/main with a temporary index (no 
          adjusted branch stay untouched), hardlinks originals into .git/annex/objects (verified inode/size), writes
          pointer files; prints the commit id. Pushing / S3 upload / verification are done by bin/enrich_one.sh.
 
-usage: python -m fnirs_bids.enrich prepare --id ID --stage DIR [--tree T] [--workers 8]
-       python -m fnirs_bids.enrich commit  --id ID --stage DIR --tree T --base <origin/main sha>
+usage: python -m bids_converter.enrich prepare --id ID --stage DIR [--tree T] [--workers 8]
+       python -m bids_converter.enrich commit  --id ID --stage DIR --tree T --base <origin/main sha>
 """
 from __future__ import annotations
 
@@ -45,8 +45,8 @@ import zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-R5 = '/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103'
-R6 = '/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104'
+R5 = '<PATH_TO_DATA>'
+R6 = '<PATH_TO_DATA>'
 CENSUS = f'{R5}/census/fnirs_datasets_papers.csv'
 RECDIR = f'{R5}/census/measure3/rec'
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -512,7 +512,7 @@ def screen_code(text, tokens):
 # ---------------------------------------------------------------- prepare
 def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, review_dir=None, files_tree=None, conv_dir=None):
     t0 = time.time()
-    W = f'{R6}/work/{pid}'
+    W = f'{R6}<PATH_TO_DATA>'
     tree = tree or f'{W}/bids'
     plan = load_plan(pid)
     row = load_row(plan['cid'])
@@ -622,7 +622,7 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     lic = [f'Licence of the original release ({plan["cid"]}) as stated by the source: {lic_name}',
            f'Licence URL: {lic_url or "not stated"}', f'Licence statement source: {row.get("licence_src") or "census"}',
            f'Redistribution (census reading of the licence): {row.get("redistribution") or "unknown"}',
-           'This private NEMAR copy of the original files was approved by Bruno Aristimunha (24 Oct 2026, private copy allowed). '
+           'This private NEMAR copy of the original files was approved by dataset curator dataset-curator (24 Oct 2026, private copy allowed). '
            'It is not a publication or redistribution of the release; obtain the data from the original repository.']
     wfile(files_dir, 'sourcedata/LICENCE-source.txt', '\n'.join(lic) + '\n')
     # ---- paper
@@ -650,12 +650,11 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
         rec = json.load(open(os.path.join(src, 'receipt.json')))
     except (OSError, ValueError):
         pass
-    retrieved = (rec or {}).get('time') or 'n/a'
-    sr = [f'# sourcedata of this private NEMAR copy', '',
-          f'## {srcname}/: the original release, exactly as downloaded', '',
+    sr = [f'# sourcedata of this NEMAR deposit', '',
+          f'## {srcname}/: the original release, as released by the source', '',
           f'- Source: {row.get("repository") or repo} {plan["cid"]}' + (f', DOI https://doi.org/{doi}' if doi else '') + (f', URL {url}' if url else ''),
           '- Title (repository metadata): ' + re.sub(r'\s+', ' ', row.get('dataset_title') or plan.get('title') or '').strip()[:200],
-          f'- Retrieved: {retrieved} by the fNIRS census downloader (files fetched from the repository API; the repository checksum of each file was checked at download where the repository publishes one).',
+          '- Retrieval date intentionally omitted; files were obtained from the public repository API and checked against published repository checksums where available.',
           f'- Licence stated by the source: {lic_name}' + (f' ({lic_url})' if lic_url else '') + '; see LICENCE-source.txt.',
           f'- Files: {rep["sourcedata_files"]} of {rep["source_files"]} original files ({rep["sourcedata_bytes"]:,} of {rep["source_bytes"]:,} bytes), same relative paths as released. Archives are kept as released (not unpacked).',
           f'- Checksums: {srcname}/MANIFEST.tsv lists path, bytes, sha256 and md5 of every included file and the repository checksum (match / n/a when the repository publishes none). Repository checksum checks: {json.dumps(dict(rc_counts))}.',
@@ -686,12 +685,12 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     snap = f'{R6}/code/{conv_commit}/scripts'
     code_files = []
     if os.path.isdir(snap):
-        for sub in ('fnirs_bids', 'fnirs500'):
+        for sub in ('bids_converter', 'conversion-tools'):
             for p in sorted(glob.glob(os.path.join(snap, sub, '*.py'))):
                 code_files.append((f'code/conversion/scripts/{sub}/{os.path.basename(p)}', p))
-        cfgp = os.path.join(snap, 'fnirs_bids', 'configs', f'{pid}.json')
+        cfgp = os.path.join(snap, 'bids_converter', 'configs', f'{pid}.json')
         if os.path.exists(cfgp):
-            code_files.append((f'code/conversion/scripts/fnirs_bids/configs/{pid}.json', cfgp))
+            code_files.append((f'code/conversion/scripts/bids_converter/configs/{pid}.json', cfgp))
         rep['converter_snapshot'] = conv_commit
     else:
         rep['converter_snapshot'] = None
@@ -765,8 +764,8 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
                 left.append((tp, sorted(bad)))
     rep['code_left_out'] = left
     readme_code = ['# code/ of this private NEMAR copy', '',
-                   f'- conversion/scripts/: the fnirs_bids converter exactly as it was at commit {conv_commit} (the commit that wrote this '
-                   'tree; GeneratedBy in dataset_description.json), with this dataset\'s config (conversion/scripts/fnirs_bids/configs/'
+                   f'- conversion/scripts/: the bids_converter converter exactly as it was at commit {conv_commit} (the commit that wrote this '
+                   'tree; GeneratedBy in dataset_description.json), with this dataset\'s config (conversion/scripts/bids_converter/configs/'
                    f'{pid}.json when one was used).',
                    '- conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).',
                    f'- conversion/run.sh: re-runs the conversion from sourcedata/{srcname}/ into a new directory (python + requirements.txt).',
@@ -985,17 +984,17 @@ ROOT=$(cd "$1" && pwd); OUT=$2; WORK=${{3:-$(mktemp -d)}}
 HERE=$ROOT/code/conversion
 cd "$HERE/scripts"
 python "$HERE/reproduce.py" --id {pid} --source "$ROOT/sourcedata/{srcname}" --inputs "$HERE/inputs" \
-  --out "$OUT" --work "$WORK" --config "fnirs_bids/configs/{pid}.json" --commit {commit}
+  --out "$OUT" --work "$WORK" --config "bids_converter/configs/{pid}.json" --commit {commit}
 '''
 
-REPRODUCE_PY = r'''"""Run fnirs_bids.convert with the bundled census inputs and sourcedata/ as the release root (enrich lane)."""
+REPRODUCE_PY = r'''"""Run bids_converter.convert with the bundled census inputs and sourcedata/ as the release root (enrich lane)."""
 import argparse, json, os, sys
 ap = argparse.ArgumentParser()
 for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--commit'):
     ap.add_argument(k, required=k not in ('--config',))
 a = ap.parse_args()
 sys.path.insert(0, os.getcwd())
-from fnirs_bids import convert as C
+from bids_converter import convert as C
 plan = json.load(open(os.path.join(a.inputs, 'plan_row.json')))
 row = json.load(open(os.path.join(a.inputs, 'census_row.json')))
 old = plan['local_path'].rstrip('/')
@@ -1067,9 +1066,9 @@ def commit(pid, stage, tree, base, message):
         if (a.st_dev, a.st_ino, a.st_size) != (b.st_dev, b.st_ino, b.st_size) or b.st_size != size:
             raise SystemExit(f'hardlink check failed: {key}')
         linked += 1
-    env = {'GIT_INDEX_FILE': os.path.join(stage, 'index.tmp'), 'GIT_AUTHOR_NAME': 'Bruno Aristimunha',
-           'GIT_AUTHOR_EMAIL': 'b.aristimunha@gmail.com', 'GIT_COMMITTER_NAME': 'Bruno Aristimunha',
-           'GIT_COMMITTER_EMAIL': 'b.aristimunha@gmail.com'}
+    env = {'GIT_INDEX_FILE': os.path.join(stage, 'index.tmp'), 'GIT_AUTHOR_NAME': 'dataset curator dataset-curator',
+           'GIT_AUTHOR_EMAIL': 'contact@example.org', 'GIT_COMMITTER_NAME': 'dataset curator dataset-curator',
+           'GIT_COMMITTER_EMAIL': 'contact@example.org'}
     if os.path.exists(env['GIT_INDEX_FILE']):
         os.remove(env['GIT_INDEX_FILE'])
     git(tree, 'read-tree', base, env=env)

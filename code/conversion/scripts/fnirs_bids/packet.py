@@ -1,7 +1,7 @@
 """Review packet for one converted dataset (input to the per-dataset code review) + lane status snapshot.
 
-Usage: python -m fnirs_bids.packet <R6> [--loop SECONDS --until EPOCH]
-For every R6/work/<id> whose STATE ends with 'gated_ok' or 'gate_failed' and whose packet is missing or older than the
+Usage: python -m bids_converter.packet <R6> [--loop SECONDS --until EPOCH]
+For every R6<PATH_TO_DATA> whose STATE ends with 'gated_ok' or 'gate_failed' and whose packet is missing or older than the
 gate report, writes R6/reviews/packets/<id>.md. Always rewrites R6/status_snapshot.tsv (id, state, subjects, hours,
 files, bytes, validator errors, privacy findings, roundtrip ok/n, review verdict, nemar id).
 """
@@ -49,8 +49,8 @@ def packet(r6, pid, plan):
              f"device: {plan.get('device')} | licence: {plan.get('licence')} | census hours {plan.get('hours')} | "
              f"census participants {plan.get('participants')}")
     L.append(f'- BIDS tree: {b}')
-    L.append(f'- converter snapshot: {r6}/code/{snap}/scripts/fnirs_bids (commit {snap})')
-    cfgp = os.path.join(r6, 'code', str(snap), 'scripts', 'fnirs_bids', 'configs', pid + '.json')
+    L.append(f'- converter snapshot: {r6}/code/{snap}/scripts/bids_converter (commit {snap})')
+    cfgp = os.path.join(r6, 'code', str(snap), 'scripts', 'bids_converter', 'configs', pid + '.json')
     L.append(f"- dataset config: {cfgp if os.path.exists(cfgp) else 'none (template defaults)'}")
     L.append('')
     L.append('## Gate report')

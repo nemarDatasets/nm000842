@@ -3,7 +3,7 @@
 Scans text files (json/tsv/txt/md/README/CHANGES), every path component, and every string dataset/attribute of
 .snirf (HDF5) files. Flags: calendar dates whose day is not 01, e-mail addresses, phone numbers, identifier keywords
 (MRN, DOB, patient name ...), and optional forbidden tokens (e.g. source subject codes that were pseudonymised).
-Usage: python -m fnirs_bids.privacy <tree> <report.json> [--tokens file]
+Usage: python -m bids_converter.privacy <tree> <report.json> [--tokens file]
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ OTHER = {
 TEXT_EXT = ('.json', '.tsv', '.txt', '.md', '.csv', '.bidsignore')
 # exact literals that are ours (campaign directory names, converter version strings); blanked before matching
 DOI_RX = re.compile(r'\b10\.\d{4,9}/[^\s"\'<>]+')
-ALLOW_LITERALS = ('fnirs-bids-20261104', 'fnirs500-20261103')
+ALLOW_LITERALS = ('bids-converter-20261104', 'conversion-tools-20261103')
 # e-mail domains of public tool authors embedded in files we did not write
 ALLOW_EMAIL = re.compile(r'@(users\.noreply\.github\.com)$', re.I)
 

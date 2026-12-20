@@ -1,13 +1,13 @@
 {
  "nm": "nm000842",
- "written_utc": "2026-11-08T21:56:23Z",
+ "written_utc": "[date omitted]",
  "matched_against": {
   "repo": "nemarDatasets/nm000842",
   "branch": "main",
   "sha": "3671dc047738342f7400b72a2a502ddb8d2003f2",
-  "commit_date": "2026-11-08T20:03:16+00:00",
+  "commit_date": "[date omitted]",
   "commit_subject": "Update NEMAR metadata (pipeline: validated) [skip ci]",
-  "cloned_utc": "2026-11-08T21:43:48.969985+00:00",
+  "cloned_utc": "[date omitted]",
   "method": "fresh exact main clone; root-subject sidecar/channel/header comparison, counts, maps and Known issues re-evaluated; no signal downloads"
  },
  "document": {
@@ -22,7 +22,7 @@
   "year": 2026,
   "licence_of_this_copy": "https://creativecommons.org/licenses/by/4.0/legalcode",
   "plain_text": "text/nm000842.txt",
-  "meta": "text/nm000842.meta.json"
+  "meta": "text/nm000842metadata.json"
  },
  "association": {
   "verdict": "no-paper",
@@ -223,7 +223,7 @@
   "note": "no paper matched; name not checked automatically"
  },
  "recheck": {
-  "round": "2026-11-08 21:33 bounded stale round",
+  "round": "[date omitted] 21:33 bounded stale round",
   "inspection": "inspection record of this recheck (internal file, not part of this dataset)",
   "root_actual": {
    "subjects": 1,
@@ -358,7 +358,7 @@
  },
  "_paperenrich": {
   "written_by": "enrichment pipeline (paper/report match)",
-  "screen": "fnirs_bids.enrich.screen_generated (dataset forbidden tokens)",
+  "screen": "bids_converter.enrich.screen_generated (dataset forbidden tokens)",
   "withheld_paths": [
    "$.recheck.known_issues_and_gaps[5].text",
    "$.recheck.known_issues_and_gaps[8].text"

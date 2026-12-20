@@ -44,49 +44,49 @@
     "device.make": {
       "value": "Artinis",
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match [date omitted])",
       "quote": "Artinis Brite, two probes (25054, 25055), forehead",
       "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
     },
     "device.model": {
       "value": "Brite",
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match [date omitted])",
       "quote": "Artinis Brite, two probes (25054, 25055), forehead",
       "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit (Brite frontal 24-channel montage, two probes)"
     },
     "device.sampling_rate_hz": {
       "value": 75,
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match [date omitted])",
       "quote": "24 fNIRS channels as O2Hb/HHb at 75 Hz, plus a 6-axis IMU on each probe",
       "note": "paper/report match verdict agree: the deposited data agree"
     },
     "placement.n_channels": {
       "value": 24,
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29 (paper/report match [date omitted])",
       "quote": "24 fNIRS channels as O2Hb/HHb at 75 Hz, plus a 6-axis IMU on each probe",
       "note": "paper/report match verdict disagree: the deposited data show 48; the data were kept"
     },
     "placement.n_sources": {
       "value": 40,
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21 (paper/report match [date omitted])",
       "quote": "16 receivers / 40 sources",
       "note": "paper/report match verdict disagree: the deposited data show 48; the data were kept (as stated in the README (counts over the two probes))"
     },
     "placement.n_detectors": {
       "value": 16,
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21 (paper/report match [date omitted])",
       "quote": "16 receivers / 40 sources",
       "note": "paper/report match verdict disagree: the deposited data show 48; the data were kept"
     },
     "placement.holder": {
       "value": "headband (two probes)",
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21 (paper/report match [date omitted])",
       "quote": "frontal fNIRS headband (two probes",
       "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
     },
@@ -95,21 +95,21 @@
         "frontal cortex"
       ],
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 17 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 17 (paper/report match [date omitted])",
       "quote": "A single standstill recording combining functional near-infrared spectroscopy (fNIRS) of the frontal cortex",
       "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
     },
     "device.short_separation": {
       "value": "no",
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, record > description (Abstract), paragraph 4 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, record > description (Abstract), paragraph 4 (paper/report match [date omitted])",
       "quote": "NB: the montage has no short-separation channels",
       "note": "paper/report match verdict fill: not in the BIDS metadata of this deposit"
     },
     "participants.n": {
       "value": 1,
       "confidence": "stated",
-      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 74 (paper/report match 2026-11-08)",
+      "source": "repository record doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 74 (paper/report match [date omitted])",
       "quote": "a multimodal single-participant record of daily standstill micromotion across a year",
       "note": "paper/report match verdict agree: the deposited data agree"
     }

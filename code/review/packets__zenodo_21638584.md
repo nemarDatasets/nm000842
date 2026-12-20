@@ -1,9 +1,9 @@
 # Review packet: zenodo_21638584
 
 - cid: zenodo:21638584 | family: table | census format: generic:tsv | device: Artinis | licence: CC-BY-4.0 | census hours 39.67 | census participants unknown
-- BIDS tree: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/work/zenodo_21638584/bids
-- converter snapshot: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/7914b86bfb/scripts/fnirs_bids (commit 7914b86bfb)
-- dataset config: /voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104/code/7914b86bfb/scripts/fnirs_bids/configs/zenodo_21638584.json
+- BIDS tree: <PATH_TO_DATA>
+- converter snapshot: <PATH_TO_DATA> (commit 7914b86bfb)
+- dataset config: <PATH_TO_DATA>
 
 ## Gate report
 ```json
@@ -89,9 +89,9 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "fnirs_bids converter (ieeg-discovery-agent, scripts/fnirs_bids)",
+      "Name": "bids_converter converter (ieeg-discovery-agent, scripts/bids_converter)",
       "Version": "7914b86bfb",
-      "CodeURL": "https://github.com/bruAristimunha/ieeg-discovery-agent/tree/fnirs-bids/scripts/fnirs_bids",
+      "CodeURL": "https://github.com/brudataset-curator/ieeg-discovery-agent/tree/bids-converter/scripts/bids_converter",
       "Description": "Conversion of the public release to BIDS-NIRS for a private NEMAR copy"
     }
   ],

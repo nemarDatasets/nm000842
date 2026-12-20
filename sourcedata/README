@@ -4,7 +4,7 @@
 
 - Source: zenodo zenodo:21638584, DOI https://doi.org/10.5281/zenodo.21964830, URL https://zenodo.org/doi/10.5281/zenodo.21638584
 - Title (repository metadata): fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
-- Retrieved: 2026-11-04T01:36:04Z by the fNIRS census downloader (files fetched from the repository API; the repository checksum of each file was checked at download where the repository publishes one).
+- Retrieval date intentionally omitted; files were obtained from the public repository API and checked against published repository checksums where available.
 - Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode); see LICENCE-source.txt.
 - Files: 4 of 5 original files (42,365 of 667,430,402 bytes), same relative paths as released.
 - Checksums: zenodo_21638584/MANIFEST.tsv lists path, bytes, sha256 and md5 of every included file and the repository checksum (match / n/a when the repository publishes none). Repository checksum checks: {"repo_checksum_md5_match": 5}.
@@ -16,4 +16,3 @@ Every original file was screened (archives and office files member by member, HD
 - Left out: 1 files (667,388,037 bytes); reasons (files): {"media_av": 1}. List: zenodo_21638584/EXCLUDED.tsv.
 - Dates and times: 3 included files contain date strings (acquisition dates/times as released by the authors). They are kept unchanged in sourcedata; the BIDS files of this copy carry no recording dates.
 - The BIDS validator does not read sourcedata/.
-

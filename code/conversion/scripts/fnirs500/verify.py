@@ -22,7 +22,7 @@ import zlib
 sys.path.insert(0, os.path.dirname(__file__))
 from common import http, jget, log, Publisher, fnirs_match, ext_of, strip_html, read_jsonl, STATS, WORK, R5  # noqa: E402
 
-R = '/voyager/ceph/groups/sdp190/bpinto/fnirs-discovery-20261103'
+R = '<PATH_TO_DATA>'
 GROUPS = ['zenodo', 'figshare', 'osf', 'dryad', 'dataverse', 'mendeley', 'openneuro', 'dandi', 'hf', 'physionet',
           'sciencedb', 'github', 'doi', 'other']
 
@@ -509,7 +509,7 @@ def L_sciencedb(c):
 
 def L_nemar(land):
     """NEMAR dataset files from the nemarDatasets GitHub tree at the DOI's version tag (?v=v1.0.2), not HEAD: data.nemar.org
-    serves /<id>/<version>/<path>, and HEAD sizes belong to later versions (size-mismatch loop, debug 2026-11-04 N1)."""
+    serves /<id>/<version>/<path>, and HEAD sizes belong to later versions (size-mismatch loop, debug [date omitted] N1)."""
     nm = re.search(r'(nm\d{6}|on\d{6})', land)
     if not nm:
         return None

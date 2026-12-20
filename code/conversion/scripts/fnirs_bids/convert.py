@@ -1,7 +1,7 @@
 """Convert one census fNIRS dataset to BIDS-NIRS (BIDS 1.10).
 
-Usage (inside a Voyager Job):
-  python -m fnirs_bids.convert --id <plan id> --out <bids dir> --work <work dir> [--config configs/<id>.json]
+Usage (inside a batch job):
+  python -m bids_converter.convert --id <plan id> --out <bids dir> --work <work dir> [--config configs/<id>.json]
          [--commit <sha>] [--limit N]
 
 Inputs: R6/plan/plan.tsv row, census row (fnirs_datasets_papers.csv) and the census measure record listing every
@@ -39,8 +39,8 @@ from .snirf_io import (apply_type_override, read_snirf, read_snirf_all_blocks, s
                        write_snirf)
 from .stage import Stager
 
-R5 = '/voyager/ceph/groups/sdp190/bpinto/fnirs500-20261103'
-R6 = '/voyager/ceph/groups/sdp190/bpinto/fnirs-bids-20261104'
+R5 = '<PATH_TO_DATA>'
+R6 = '<PATH_TO_DATA>'
 CENSUS = f'{R5}/census/fnirs_datasets_papers.csv'
 RECDIR = f'{R5}/census/measure3/rec'
 FORMAT_PRIORITY = ['snirf', 'nirs', 'nirx']
@@ -210,7 +210,7 @@ def entities(vpath, cfg, census_subject):
                 break
     smap = _subject_map(cfg)
     if smap:
-        # depositor-kept private map (source path -> subject code; file outside the repository, never deposited):
+        # Depositor-kept source map is outside the repository and is never deposited:
         # one person recorded under several folder names, or study numbers matched by content in a review
         hit = smap.get(vpath) or smap.get(inner_path(vpath))
         if hit is not None:
@@ -307,7 +307,7 @@ class Labeler:
 
 
 def census_subject_fn():
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'fnirs500'))
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'conversion-tools'))
     try:
         from census import subject_from_path
         return lambda p: subject_from_path(p)[0]
@@ -866,7 +866,7 @@ def prepare(src, cfg, vpath):
         src = exclude_hbt(src, cfg.get('exclude_hbt_evidence', ''))
     if cfg.get('hbt_separate_block'):
         src = hbt_separate_block(src, cfg.get('hbt_separate_block_evidence', ''))
-    src = facts_mod.apply_recording(src, cfg)   # facts.hb_unit (lane facts): SNIRF dataUnit or path-length note
+    src = facts_mod.apply_recording(src, cfg)   # facts.hb_unit provenance: SNIRF dataUnit or path-length note
     return fix_length_unit(src, cfg)
 
 
@@ -997,7 +997,7 @@ def main(argv=None):
     row = load_row(plan['cid'])
     cfg = json.load(open(a.config)) if a.config and os.path.exists(a.config) else {}
     facts_mod.merge_file(cfg, a.id)
-    facts_mod.apply_config(cfg)   # facts block (lane facts): wavelengths with provenance; validates every fact
+    facts_mod.apply_config(cfg)   # facts block with provenance; validates every fact
     if not cfg.get('wavelengths'):
         # device wavelengths stated by the source metadata or the paper (census fields): hemoglobin-only exports
         # carry none, and MNE's SNIRF reader refuses files without probe wavelengths

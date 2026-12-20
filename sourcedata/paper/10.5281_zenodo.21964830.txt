@@ -1,7 +1,7 @@
 # Plain text of the repository record: Jensenius, Alexander Refsum (first author) (2026). fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording). https://doi.org/10.5281/zenodo.21964830
-# Source of this copy: https://api.datacite.org/dois/10.5281%2Fzenodo.21964830 (1.5.1), retrieved 2026-11-08T15:30:59Z; source sha256 c32d207a024f62b9235f2a6db7d9173231ce1f06181ca9a82e5cbdc8aa1113c2.
+# Source of this copy: https://api.datacite.org/dois/10.5281%2Fzenodo.21964830 (1.5.1); retrieval date omitted; source sha256 c32d207a024f62b9235f2a6db7d9173231ce1f06181ca9a82e5cbdc8aa1113c2.
 # Licence of this copy: CC-BY (https://creativecommons.org/licenses/by/4.0/); redistribution allowed.
-# Converted to plain text by the facts lane (html). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
+# Converted to plain text by the metadata extraction process (html). Spans that the privacy screen of this deposit flags (dates, e-mail addresses, phone numbers, identifier labels, pseudonymised codes) are replaced by "[screened]"; the text is otherwise as extracted.
 
 ## record
 

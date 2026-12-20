@@ -1,135 +1,49 @@
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
-## Dataset type: derivative
-- dataset_description.json says DatasetType "derivative" because the release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes, not measured light intensities. The values are those of the release, unchanged.
-- The associated paper (text copy in sourcedata/paper/10.5281_zenodo.21964830.txt) says: "The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw and project files are included as the authoritative source." Whether further processing steps described in the paper (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables.
-## Original description (repository metadata, shortened)
+BIDS-NIRS conversion of the public fNIRS data release (BIDS 1.10, SNIRF). Please cite the original release and this deposit.
 
-A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis IMU logged on the same clock. The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw [...]
+## Dataset summary
 
+- 1 participant (`sub-p001`), 0 sessions, and 3 recordings total: 1 SNIRF fNIRS recording (`sub-p001/nirs/sub-p001_task-standstill_nirs.snirf`) plus 2 synchronous motion recordings.
+- The fNIRS recording has 96 NIRS channels sampled at 75.0 Hz (75 Hz).
+- Two synchronous motion recordings are included: `tracksys-brite` has 12 channels sampled at 75.0 Hz, and `tracksys-phone` has 18 channels sampled at 140.811 Hz.
+- The Brite motion recording shares the fNIRS clock and samples; the phone recording has its own documented clock offset in the source release.
+- No event-marker tables are present; the source release contains no event markers for this standstill recording.
+- The release contains HbO/HbR concentration changes rather than measured light intensities; values are preserved in the conversion.
 
-## Citation and contact
+## Source and citation
 
-Jensenius, Alexander Refsum. "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)". https://zenodo.org/doi/10.5281/zenodo.21638584. This deposit is a signal-identical BIDS conversion of that release.
-
-## Source
-
-- Repository: zenodo (zenodo:21638584)
-- Dataset DOI: https://doi.org/10.5281/zenodo.21964830
-- URL: https://zenodo.org/doi/10.5281/zenodo.21638584
-- Creators (repository metadata): Jensenius, Alexander Refsum
-- Publication year: 2026
-- Licence stated by the source: CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/legalcode)
-
-
-## Licence and ethics status (2026-12-06)
-
-- Licence recorded for this deposit: CC-BY-4.0 (matching the open licence stated by the source record).
-- Ethics approvals recorded in dataset_description.json: Exempt / author self-recording (no third-party human participants): sole participant is the dataset author (Alexander Refsum Jensenius, University of Oslo / RITMO). Quoted verbatim from source Zenodo README.md (doi:10.5281/zenodo.21964830, Section 9 'Ethics, license and citation'): "Single participant = the author, who recorded and is depositing these data. ... The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint.".
-
-
-## At a glance
-
-- 1 participant(s); 1 SNIRF recording(s); task(s): standstill; device (sidecar): Artinis Brite; sampling 75.0 Hz (conversion is signal-identical; details in Conversion below).
-
-## Contents of this copy
-
-- Recordings converted: 1 of 1 selected (table files in the release); subjects: 1; total duration: 0.203 h.
-- fNIRS recording files found by the census, by format: {'table': 1}. Only the table files were converted.
-- Other files in the release, not converted (file type: count, from the census inventory): {'png': 9, 'wav': 3, 'mp4': 2, 'cff': 2, 'py': 1}. They stay available from the source repository.
-- Probe timestamps and battery columns, the watch, audio and video feature streams of session_data/ and the audio/video media (session_av/, including face video) are not included; they remain available from the source. The head IMU (ACC/GYR of both probes) and the chest phone IMU (session_data/phone_348_raw.tsv) are included (section 'Motion (added to this copy)').
-- Tasks (BIDS task labels): standstill.
-- Device (census): Artinis.
-- Signal type (census): Hb concentration (table names/headers).
-- BIDS channel types in the converted files (channel count over all runs): {'NIRSCWHBO': 48, 'NIRSCWHBR': 48}. channels.tsv units are n/a unless the SNIRF file states a dataUnit or the Data provenance section below gives the unit.
+The source is Zenodo concept DOI `10.5281/zenodo.21638584`; this deposit records version `1` using version DOI `10.5281/zenodo.21964830`. The source release is CC-BY-4.0. Cite Jensenius, Alexander Refsum, “fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording),” and this NEMAR deposit.
 
 ## Participants
 
-- participants.tsv lists the 1 converted subjects. No per-subject demographic table was found in the release, so only participant_id is given.
+`participants.tsv` contains the single converted subject. No demographic fields are included.
 
-## Conversion
+## Directory layout
 
-- signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR; BIDS types NIRSCWHBO/NIRSCWHBR); values are unchanged. The tables carry no probe pair list, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions are stored (optodes n/a).
-- OxySoft export of one Artinis Brite (two probes) standstill recording: sample_index, 96 alternating <probe>_Rx<r>_-_Tx<t>_O2Hb/_HHb concentration columns (48 channels), then head IMU, timestamp, battery and an empty Event column (not converted).
-- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
-- No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
-- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
-- Notes from the readers: hemoglobin unit uM written as SNIRF dataUnit (from the documented export convention of the software, not the dataset (OxySoft User Manual v1.0 (Artinis), copy https://www.scribd.com/document/668055804/OxySoft-Manual-v1-0, Chap. 4)); values unchanged; probe wavelengths [760.0, 850.0] nm (hemoglobin-only source file) from from the device specification, not the dataset (https://alivelearn.net/wp-content/uploads/2020/04/Brite-Leaflet-1.pdf (Artinis Brite Leaflet rev. 1902); also https://neurolite.ch/sites/default/files/Brite%20M); signal table without a probe layout: source/detector indices are the table channel numbers; time = sample index / 75.0 Hz (README §1/§2 'O2Hb/HHb at 75 Hz'; fnirs_data/channel_legend.txt 'Datafile sample rate: 75.00 Hz'; metadata/fnirs_data_dictionary.tsv '54931 rows @ 75 Hz'; probe timestamps give 74.95 Hz over 732.9 s).
+```text
+LICENSE
+README
+CHANGES
+dataset_description.json
+participants.tsv
+participants.json
+code/
+derivatives/neuralreport/
+sourcedata/
+  LICENCE-source.txt
+  README
+  paper/
+  zenodo_21638584/
+sub-p001/
+  nirs/
+  motion/
+```
 
-## Data provenance
+`sub-p001/nirs/` contains the SNIRF recording and its BIDS sidecars. `sub-p001/motion/` contains the `tracksys-brite` and `tracksys-phone` motion recordings and their sidecars. `code/` contains conversion, modality, processing, review, and QC material. `sourcedata/paper/` contains the source record text and its licence; `sourcedata/zenodo_21638584/` contains the retained public release files.
 
-Acquisition facts that the recording files do not state, with where each value comes from. Confidence: stated (the release), paper (associated paper), device-spec (manufacturer specification of the named model), software-convention (documented export convention of the software that wrote the files), derived-from-data (a test on the data).
+## Data provenance and limitations
 
-| Fact | Value | Source | Quote | Confidence |
-|---|---|---|---|---|
-| Wavelengths (nm) | 760, 850 | https://alivelearn.net/wp-content/uploads/2020/04/Brite-Leaflet-1.pdf (Artinis Brite Leaflet rev. 1902); also https://neurolite.ch/sites/default/files/Brite%... | LIGHT SOURCE 10 or 11 light emitting diodes, each with 2 wavelengths ... WAVELENGTHS Standard nominal 760 and 850 nm, others possible | device-spec |
-| Hemoglobin unit | uM | OxySoft User Manual v1.0 (Artinis), copy https://www.scribd.com/document/668055804/OxySoft-Manual-v1-0, Chap. 4 | Concentration changes, which are based on the measured optical densities, are displayed in the graphs with traces in micromolar (µM). ... The unit along the y-axis is relative concentration (µmol, 10-6 mol/l) | software-convention |
-| Device | Artinis Brite (Brite Frontal 24 channels, 2 probes 25054/25055) | fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt + metadata/sensor_provenance.tsv | Optode-template: Brite Frontal 24 channels, Brite 1x24 channel long ... Device ids: 25054 25055 | stated |
-| Sampling frequency (Hz) | 75.0 | fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt | Datafile sample rate: 75.00 Hz | stated |
-| Path length | sd_distance_mm=[35.0, 30.0]; dpf=6.0 | fNIRS.zip!fNIRS/fnirs_data/channel_legend.txt | Optode distance (mm): 35.00 30.00 ... DPF: 6.00 6.00 | stated |
+The fNIRS values were not filtered, resampled, cropped, or rescaled. The source release does not provide optode positions; `optodes.tsv` therefore records unavailable coordinates. The Brite motion channels are the headband accelerometer and gyroscope channels. The phone motion channels are the interleaved chest-phone sensor log, including latency, acceleration, gyroscope, magnetometer, orientation, pressure, and light channels as documented by its sidecar.
 
-- Flag: Wavelengths (nm), Hemoglobin unit not stated by the release or its paper; the value comes from the device specification, a software convention or a test on the data (see Confidence), not from the dataset.
-- Wavelengths (nm): Nominal pair for the Brite. The release (fNIRS/fnirs_data/channel_legend.txt, OxySoft header) lists per-LED actual values: odd LEDs 750-765 nm, even LEDs 840-845 nm (device 1 and 2). Write nominal [760, 850] in probe/wavelengths; optionally keep the per-LED actual table in a note / measurementList wavelengthActual.
-
-## Optode positions
-
-- The converted recording files carry no optode positions. Probe layouts or positions kept in other files of the release (for example probeInfo.mat or layout files) are not converted; optodes.tsv lists the optodes with n/a coordinates.
-- Census position class: (d) montage / 10-10 names only.
-
-## Events
-
-- 0 events over all runs.
-- The fNIRS files of this release carry no event markers.
-
-## Known gaps
-
-- no associated paper identified.
-- in the column dictionary (unit field empty) -> n/a.
-- Rx/Tx labels repeat across the two probes (25054, 25055), so source/detector indices are the table channel numbers 1-48 in column order (probe 25054 first), not the Rx/Tx numbers.
-- census counts 55009 rows while metadata/fnirs_data_dictionary.tsv states 54931 samples; time is sample index / 75 Hz.
-- Event column empty (dictionary: no OxySoft events recorded); IMU, timestamp and battery columns are not converted.
-- no associated paper: the source README states that the paper once cited is not being written; doi:10.13039/501100005416 in the repository metadata is a funder ID.
-- column names read from the file header and metadata/fnirs_data_columns_dictionary.tsv (the inspection sampled only session_data/ tables).
-
-## Motion (added to this copy)
-
-- 2 motion recordings were added under sub-p001/motion/ for the single fNIRS run (task standstill), from the release file fNIRS.zip:
-  - tracksys-brite: the built-in 6-axis IMU of both headband probes (accelerometer ACC and gyroscope GYR, x/y/z, probes 25054 and 25055; 12 channels), from the columns of fnirs_data/timeseries_standstill_348.tsv. These are the same rows as the fNIRS samples (75 Hz, 54931 samples), so motion sample k is fNIRS sample k. Units from the release channel map: milli-g (1000 mg = 1 g; median acceleration norm of probe 25054 1006 mg at rest) and degrees per second.
-  - tracksys-phone: the chest-worn phone IMU of the same session (session_data/phone_348_raw.tsv, 85121 rows over 604.5 s): accelerometer gF* in g (median norm 1.001 g), fused linear acceleration a* in m/s^2, gyroscope w* in rad/s, magnetometer B* in microtesla, orientation in degrees, air pressure (hPa) and the light reading as MISC. The log is interleaved: each row is one sensor update and the other columns hold their last value, as logged; the time column is the LATENCY channel, and SamplingFrequency is the mean row rate (140.811 rows/s; accelerometer about 51 Hz, fused, gyroscope and magnetometer about 15 Hz per the release).
-- Values are the release's text values, unchanged.
-- Sync: the headband IMU shares the fNIRS clock (same file and rows). The phone has no shared clock with the fNIRS: the release README states that phone t = 0 is 134 s into the fNIRS recording, measured by the authors from the signals (cross-correlation of the instantaneous cardiac frequency, r = 0.76, and of band-limited speed envelopes, r = 0.63); add 134 s to the phone LATENCY to place it on the fNIRS time axis.
-- Not added: the smartwatch file session_data/watch_348.tsv (heart rate and a skin temperature that the release dictionary calls uncalibrated, 1 Hz), because its time origin relative to the fNIRS is not documented (the session log is the diary row and holds no timing); the probe timestamp, battery and calibration-status columns; the phone's Gain column (a logger setting); and the audio and video files with their feature tables.
-
-## Source data, code and quality checks (version 1.0.1)
-
-- sourcedata/zenodo_21638584/: the original release files as released by the source, except for the files listed as left out and the edits described in this README (see sourcedata/README for origin, retrieval date, checksums, licence and the files left out by the privacy screen).
-- code/: the conversion code and inputs used for this copy, run.sh to reproduce it from sourcedata/, review and gate reports.
-- code/processing/: one-command fNIRS processing (`python code/processing/fnirs_pipeline.py --config code/processing/config.py`), see code/processing/README.
-- code/qc/: unit check OK; channel layout CONSISTENT, 0 outlier recordings.
-
-## Paper and verification
-
-- Repository record: Jensenius, Alexander Refsum (first author) (2026). fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording). https://doi.org/10.5281/zenodo.21964830
-- Association with this dataset: no-paper (data statement: Zenodo record 10.5281/zenodo.21964830 with its README (single standstill recording, Artinis Brite + head IMU); the series' data descriptor is in [...]; N: single participant / deposit Current exact main: 1 subjects; nirs1, motion2; task: 12-minute standstill / deposit Current tasks {"standstill": 1}; device: Artinis Brite, two probes, 24 channels, 75 Hz, no short channels / deposit Current NIRS metadata: {"Manufacturer": null, "ManufacturersModelName": null, [...]; authors: Jensenius A. R. / deposit Authors: Jensenius, Alexander Refsum).
-- Checked against this deposit at commit 3671dc047738 (match in code/paper_match/match.json; every fact with deposit value, paper value, verdict, quote and source/page in code/paper_match/MATCH.md).
-- Copy in this deposit: sourcedata/paper/10.5281_zenodo.21964830.txt (CC-BY; see sourcedata/paper/LICENSE.txt).
-- Agrees (2): device.sampling_rate_hz (75); participants.n (1).
-- Filled in from the repository record (2): Manufacturer = Artinis in *_nirs.json (1 files) (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29); ManufacturersModelName = Brite in *_nirs.json (1 files) (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29; note: Brite frontal 24-channel montage, two probes).
-- Stated by the repository record, not in the BIDS metadata of this deposit (documented in MATCH.md, not written into data or participant files) (3): placement.holder (headband (two probes)); placement.regions (frontal cortex); device.short_separation (no).
-- Disagrees (3): placement.n_channels: deposit 48, repository record 24; placement.n_sources: deposit 48, repository record 40; placement.n_detectors: deposit 48, repository record 16. The data were kept; see Known issues.
-
-## Known issues
-
-- Paper/report check, placement.n_channels: the repository record states 24 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 29); the deposited data show 48. The data were kept as released (raw data are the reference).
-- Paper/report check, placement.n_sources: the repository record states 40 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48 (match note: as stated in the README (counts over the two probes)). The data were kept as released (raw data are the reference).
-- Paper/report check, placement.n_detectors: the repository record states 16 (doi:10.5281/zenodo.21964830, attached document README.md > README.md, paragraph 21); the deposited data show 48. The data were kept as released (raw data are the reference).
-
-Subject map removed for privacy; BIDS labels are unchanged.
-
-## Ethics
-
-Single-subject **author self-recording** (no third-party human subjects; exempt from third-party IRB/privacy constraints). Quoted verbatim from the source Zenodo release `README.md` (https://doi.org/10.5281/zenodo.21964830, Section 7 & Section 9 *Ethics, license and citation*): "Single participant = the author, who recorded and is depositing these data." and "The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint."
-## SNIRF container notes
-- Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered.
-- All 1 files open with `mne.io.read_raw_snirf` (MNE-Python 1.13.2) and pass the pysnirf2 validator; the data arrays are identical to the previous version.
+The source release identifies the sole participant as the author’s self-recording. See `dataset_description.json`, `sourcedata/README`, and the source record text for provenance and ethics context.

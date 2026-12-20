@@ -29,7 +29,7 @@ class MissingObject(RuntimeError):
 
 
 def hashdirmixed(key: str) -> str:
-    """git-annex hashDirMixed (same algorithm as fnirs_bids.enrich.hashdirmixed)."""
+    """git-annex hashDirMixed (same algorithm as bids_converter.enrich.hashdirmixed)."""
     d = hashlib.md5(key.encode()).digest()
     out = ''
     for i in range(0, 16, 4):

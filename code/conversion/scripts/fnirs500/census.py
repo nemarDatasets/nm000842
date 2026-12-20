@@ -46,7 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import open_containers as oc  # noqa: E402
 
 np = oc.np
-CODE_TAG = 'census-2026-11-04c'      # b: content fingerprints (fp) for SNIRF/.nirs/NIRx; derivative generic paths skipped
+CODE_TAG = 'census-[date omitted]c'      # b: content fingerprints (fp) for SNIRF/.nirs/NIRx; derivative generic paths skipped
 TMP = os.environ.get('OPEN_TMP') or tempfile.gettempdir()
 FILE_TIMEOUT = int(os.environ.get('CENSUS_FILE_TIMEOUT', '300'))
 MAX_FILES = int(os.environ.get('CENSUS_MAX_FILES', '20000'))      # measured recordings per record
@@ -1394,7 +1394,7 @@ def cmd_measure(argv):
 
 def _http_json(url, timeout=30):
     import urllib.request
-    req = urllib.request.Request(url, headers={'User-Agent': 'fnirs-census/1.0 (mailto:bruno.aristimunha@gmail.com)'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'fnirs-census/1.0 (mailto:contact@example.org)'})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode('utf-8'))
 
@@ -1437,7 +1437,7 @@ def cmd_meta(argv):
                 m['paper_doi_src'] = 'DataCite relatedIdentifiers'
             if m['paper_doi']:
                 try:
-                    w = _http_json('https://api.openalex.org/works/doi:' + m['paper_doi'])
+                    w = _http_json('https://api.openalex.org<PATH_TO_DATA>s/doi:' + m['paper_doi'])
                     inv = w.get('abstract_inverted_index') or {}
                     pos = sorted((p, word) for word, ps in inv.items() for p in ps)
                     m['abstract'] = ' '.join(wd for _, wd in pos)[:5000]
@@ -1485,7 +1485,7 @@ def title_search(rows, cache, sleep=0.3):
         if len(_norm_title(t)) < 5:
             continue
         try:
-            j = _http_json('https://api.openalex.org/works?per-page=5&search=' + urllib.parse.quote(t))
+            j = _http_json('https://api.openalex.org<PATH_TO_DATA>s?per-page=5&search=' + urllib.parse.quote(t))
         except Exception as ex:  # noqa: BLE001
             m['title_search_error'] = repr(ex)[:120]
             continue
