@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single 12-minute standstill recording from one participant (the dataset author) using an Artinis Brite frontal fNIRS headband with 24 oxygenated and deoxygenated haemoglobin channels sampled at 75 Hz. Head IMU data (accelerometer and gyroscope) were logged on the same clock. This NEMAR copy converts the public Zenodo release to BIDS-NIRS (SNIRF) with the concentration-change values unchanged, and adds the motion recordings.",
-  "methods_description": "Recorded in 2023-12 in a closed behavioural lab at RITMO with an Artinis Brite frontal fNIRS headband (two probes, 24 channels, 760 and 850 nm, 75 Hz) and its built-in 6-axis IMU, using OxySoft. HbO and HbR concentration changes were exported as signal tables and converted to SNIRF 1.1 without filtering, resampling or rescaling.",
+  "description": "A single-participant frontal functional near-infrared spectroscopy (fNIRS) recording acquired during quiet standing, with synchronous head and phone inertial motion recordings. The release provides oxygenated and deoxygenated haemoglobin concentration changes across 96 channels sampled at 75 Hz, converted to BIDS-NIRS (SNIRF) with accompanying motion data. The sole participant is the dataset author, and the data are a self-recording.",
+  "methods_description": "fNIRS was recorded frontally at 75 Hz (96 channels) with a headband that also carries an accelerometer and gyroscope (Brite motion, 12 channels, same clock as fNIRS). A chest-mounted phone logged additional motion and sensor channels (18 channels, about 140.8 Hz) with a documented clock offset. The recording took place in a closed behavioural lab. The released HbO/HbR values were converted unchanged to BIDS, with no event markers or optode positions available.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -30,10 +30,13 @@
       "term": "inertial measurement unit"
     },
     {
-      "term": "hemoglobin concentration"
+      "term": "hemoglobin"
     },
     {
-      "term": "frontal cortex"
+      "term": "motion capture"
+    },
+    {
+      "term": "BIDS"
     }
   ],
   "related_identifiers": [
@@ -69,6 +72,7 @@
   ],
   "formats": [
     ".cff",
+    ".html",
     ".json",
     ".md",
     ".py",
@@ -78,5 +82,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "0327b30d647a2c5deb2ec5c3e4471558d21cb74565251896cf9a7e2f61f7c9af"
+  "source_hash": "256fe402e87c0e3e0a7e6377610244b0ea157addbc5826b48de152893ac18a5d"
 }
