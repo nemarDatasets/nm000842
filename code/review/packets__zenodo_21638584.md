@@ -89,10 +89,10 @@
   ],
   "GeneratedBy": [
     {
-      "Name": "bids_converter converter (ieeg-discovery-agent, scripts/bids_converter)",
+      "Name": "bids_converter converter (bids-conversion, scripts/bids_converter)",
       "Version": "7914b86bfb",
-      "CodeURL": "https://github.com/brudataset-curator/ieeg-discovery-agent/tree/bids-converter/scripts/bids_converter",
-      "Description": "Conversion of the public release to BIDS-NIRS for a private NEMAR copy"
+      "CodeURL": "https://github.com/brudataset-curator/bids-conversion/tree/bids-converter/scripts/bids_converter",
+      "Description": "Conversion of the public release to BIDS-NIRS for a NEMAR copy"
     }
   ],
   "SourceDatasets": [
@@ -124,11 +124,11 @@ sub-p001
 ```
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
-Private NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
+NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
 
 ## Original description (repository metadata, shortened)
 
-A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis IMU logged on the same clock. The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw [...]
+A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal fNIRS headband (24 O2Hb/HHb channels, 75 Hz) and its built-in 6-axis IMU logged on the same clock. The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw ...
 
 ## Source
 

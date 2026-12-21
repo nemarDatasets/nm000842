@@ -1,4 +1,4 @@
-"""Run bids_converter.convert with the bundled census inputs and sourcedata/ as the release root (enrich lane)."""
+"""Run bids_converter.convert with the bundled census inputs and sourcedata/ as the release root (enrichment pass)."""
 import argparse, json, os, sys
 ap = argparse.ArgumentParser()
 for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--commit'):
