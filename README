@@ -1,5 +1,7 @@
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
+The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+
 BIDS-NIRS conversion of the public fNIRS data release (BIDS 1.10, SNIRF). Please cite the original release and this deposit.
 
 ## Dataset summary

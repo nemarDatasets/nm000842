@@ -1,4 +1,5 @@
 1.0.19	2026-12-20
+  - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Scrubbed cluster paths, personal identities, contact details, internal process labels, and retrieval metadata from code/ and curated sourcedata documentation.
   - Pinned sourcedata SourceDatasets Version to 1 and removed personal or internal GeneratedBy references.
   - Updated README with the exact on-disk inventory: 1 participant, 0 sessions, 1 SNIRF recording, 96 NIRS channels at 75.0 Hz, 12 Brite-motion channels, and 18 phone-motion channels.
