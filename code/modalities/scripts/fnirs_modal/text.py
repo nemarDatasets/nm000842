@@ -1,7 +1,7 @@
 """README section, README sentence replacements, GeneratedBy entry and CHANGES text for an added modality.
 
 No dates and no checksums are written into any text of the tree: the campaign's pre-gates (R6/bin/fnirs_datescan.py and
-bids_converter.privacy) count every date-like string whose day is not 01, and long hex strings can contain such digit runs.
+fnirs_bids.privacy) count every date-like string whose day is not 01, and long hex strings can contain such digit runs.
 """
 from __future__ import annotations
 
@@ -44,7 +44,7 @@ def apply_readme(readme: str, section: str, replace=()) -> str:
 
 # The two campaign scans this text must pass, reproduced exactly:
 # (a) R6/bin/fnirs_datescan.py = deposit_passb_datescrub PATS (a hit unless it starts/ends with 01 ...) + dd.mm.yy(yy) with a
-#     day 02-31 and a month 01-12; (b) bids_converter.privacy date patterns (a hit unless the day group is 1).
+#     day 02-31 and a month 01-12; (b) fnirs_bids.privacy date patterns (a hit unless the day group is 1).
 _MON = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
 _PATS = [re.compile(r"\b(\d{1,2}) " + _MON + r" (\d{4})\b"),
          re.compile(r"\b" + _MON + r" +(\d{1,2})(,?) (\d{4})\b"),
@@ -78,7 +78,7 @@ def scan_dates(text: str) -> int:
         import os
         import sys
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        from bids_converter.privacy import DATES
+        from fnirs_bids.privacy import DATES
         for kind, rx in DATES:
             for m in rx.finditer(t):
                 if kind == 'compact_date' or int(m.group(1)) != 1:

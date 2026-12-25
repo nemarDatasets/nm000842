@@ -1,6 +1,6 @@
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
-The original source files (sourcedata/) are not part of this NEMAR copy: they were removed on 2026-12-25. Statements below about sourcedata/ describe earlier versions.
+The original source files are not part of this NEMAR copy; they are available from the source record cited under Source.
 
 BIDS-NIRS conversion of the public fNIRS data release (BIDS 1.10, SNIRF). Please cite the original release and this deposit.
 
@@ -13,9 +13,11 @@ BIDS-NIRS conversion of the public fNIRS data release (BIDS 1.10, SNIRF). Please
 - No event-marker tables are present; the source release contains no event markers for this standstill recording.
 - The release contains HbO/HbR concentration changes rather than measured light intensities; values are preserved in the conversion.
 
-## Source and citation
+## Source
 
-The source is Zenodo concept DOI `10.5281/zenodo.21638584`; this deposit records version `1` using version DOI `10.5281/zenodo.21964830`. The source release is CC-BY-4.0. Cite Jensenius, Alexander Refsum, “fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording),” and this NEMAR deposit.
+The source is Zenodo record version `1.5.1`, https://doi.org/10.5281/zenodo.21964830 (concept DOI `10.5281/zenodo.21638584`). The source release is CC-BY-4.0.
+
+Converted: the fNIRS time series, the headband accelerometer and gyroscope channels of both probes, and the chest-phone sensor log. Not converted: wrist heart rate and skin temperature, the acoustic and visual environment features, raw audio and video, montage images, and the diary row. Cite Jensenius, Alexander Refsum, “fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording),” and this NEMAR deposit.
 
 ## Participants
 
@@ -32,20 +34,19 @@ participants.tsv
 participants.json
 code/
 derivatives/neuralreport/
-sourcedata/
-  LICENCE-source.txt
-  README
-  paper/
-  zenodo_21638584/
 sub-p001/
   nirs/
   motion/
 ```
 
-`sub-p001/nirs/` contains the SNIRF recording and its BIDS sidecars. `sub-p001/motion/` contains the `tracksys-brite` and `tracksys-phone` motion recordings and their sidecars. `code/` contains conversion, modality, processing, review, and QC material. `sourcedata/paper/` contains the source record text and its licence; `sourcedata/zenodo_21638584/` contains the retained public release files.
+`sub-p001/nirs/` contains the SNIRF recording and its BIDS sidecars. `sub-p001/motion/` contains the `tracksys-brite` and `tracksys-phone` motion recordings and their sidecars. `code/` contains conversion, modality, processing, review, and QC material.
 
 ## Data provenance and limitations
 
 The fNIRS values were not filtered, resampled, cropped, or rescaled. The source release does not provide optode positions; `optodes.tsv` therefore records unavailable coordinates. The Brite motion channels are the headband accelerometer and gyroscope channels. The phone motion channels are the interleaved chest-phone sensor log, including latency, acceleration, gyroscope, magnetometer, orientation, pressure, and light channels as documented by its sidecar.
 
-The source release identifies the sole participant as the author’s self-recording. See `dataset_description.json`, `sourcedata/README`, and the source record text for provenance and ethics context.
+The quality check in `code/qc/channels.json` found that 18 of the 96 fNIRS channels (18.75%) do not change between consecutive samples for more than half of the recording; they are kept as released. The source record states that the montage has no short-separation channels and that the recording is not usable for neural inference without systemic correction.
+
+## Ethics
+
+No ethics committee or IRB approval statement was found in the source record, so `dataset_description.json` has no `EthicsApprovals` field. The source README says: "Single participant = the author, who recorded and is depositing these data." It also says: "The recording took place in a closed behavioural lab at RITMO with nobody else present, and the single participant is the author, so there is no third-party privacy constraint."

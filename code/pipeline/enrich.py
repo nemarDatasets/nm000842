@@ -23,8 +23,8 @@ commit   builds the new commit on top of origin/main with a temporary index (no 
          adjusted branch stay untouched), hardlinks originals into .git/annex/objects (verified inode/size), writes
          pointer files; prints the commit id. Pushing / S3 upload / verification are done by bin/enrich_one.sh.
 
-usage: python -m bids_converter.enrich prepare --id ID --stage DIR [--tree T] [--workers 8]
-       python -m bids_converter.enrich commit  --id ID --stage DIR --tree T --base <origin/main sha>
+usage: python -m fnirs_bids.enrich prepare --id ID --stage DIR [--tree T] [--workers 8]
+       python -m fnirs_bids.enrich commit  --id ID --stage DIR --tree T --base <origin/main sha>
 """
 from __future__ import annotations
 
@@ -685,12 +685,12 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
     snap = f'{R6}/code/{conv_commit}/scripts'
     code_files = []
     if os.path.isdir(snap):
-        for sub in ('bids_converter', 'conversion-tools'):
+        for sub in ('fnirs_bids', 'conversion-tools'):
             for p in sorted(glob.glob(os.path.join(snap, sub, '*.py'))):
                 code_files.append((f'code/conversion/scripts/{sub}/{os.path.basename(p)}', p))
-        cfgp = os.path.join(snap, 'bids_converter', 'configs', f'{pid}.json')
+        cfgp = os.path.join(snap, 'fnirs_bids', 'configs', f'{pid}.json')
         if os.path.exists(cfgp):
-            code_files.append((f'code/conversion/scripts/bids_converter/configs/{pid}.json', cfgp))
+            code_files.append((f'code/conversion/scripts/fnirs_bids/configs/{pid}.json', cfgp))
         rep['converter_snapshot'] = conv_commit
     else:
         rep['converter_snapshot'] = None
@@ -764,8 +764,8 @@ def prepare(pid, stage, tree=None, workers=8, papers_dir=None, qc_dir=None, revi
                 left.append((tp, sorted(bad)))
     rep['code_left_out'] = left
     readme_code = ['# code/ of this NEMAR copy', '',
-                   f'- conversion/scripts/: the bids_converter converter exactly as it was at commit {conv_commit} (the commit that wrote this '
-                   'tree; GeneratedBy in dataset_description.json), with this dataset\'s config (conversion/scripts/bids_converter/configs/'
+                   f'- conversion/scripts/: the fnirs_bids converter exactly as it was at commit {conv_commit} (the commit that wrote this '
+                   'tree; GeneratedBy in dataset_description.json), with this dataset\'s config (conversion/scripts/fnirs_bids/configs/'
                    f'{pid}.json when one was used).',
                    '- conversion/inputs/: the census/plan records the converter reads for this dataset (file list, formats, metadata).',
                    f'- conversion/run.sh: re-runs the conversion from sourcedata/{srcname}/ into a new directory (python + requirements.txt).',
@@ -984,17 +984,17 @@ ROOT=$(cd "$1" && pwd); OUT=$2; WORK=${{3:-$(mktemp -d)}}
 HERE=$ROOT/code/conversion
 cd "$HERE/scripts"
 python "$HERE/reproduce.py" --id {pid} --source "$ROOT/sourcedata/{srcname}" --inputs "$HERE/inputs" \
-  --out "$OUT" --work "$WORK" --config "bids_converter/configs/{pid}.json" --commit {commit}
+  --out "$OUT" --work "$WORK" --config "fnirs_bids/configs/{pid}.json" --commit {commit}
 '''
 
-REPRODUCE_PY = r'''"""Run bids_converter.convert with the bundled census inputs and sourcedata/ as the release root (enrichment pass)."""
+REPRODUCE_PY = r'''"""Run fnirs_bids.convert with the bundled census inputs and sourcedata/ as the release root (enrichment pass)."""
 import argparse, json, os, sys
 ap = argparse.ArgumentParser()
 for k in ('--id', '--source', '--inputs', '--out', '--work', '--config', '--commit'):
     ap.add_argument(k, required=k not in ('--config',))
 a = ap.parse_args()
 sys.path.insert(0, os.getcwd())
-from bids_converter import convert as C
+from fnirs_bids import convert as C
 plan = json.load(open(os.path.join(a.inputs, 'plan_row.json')))
 row = json.load(open(os.path.join(a.inputs, 'census_row.json')))
 old = plan['local_path'].rstrip('/')

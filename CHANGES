@@ -1,3 +1,8 @@
+1.0.20	2026-12-25
+  - README: updated the source, scope, directory layout, ethics and known-limitation sections to match the repository after sourcedata/ was removed.
+  - dataset_description.json: corrected the source version to 1.5.1 and its DOI link; removed the EthicsApprovals entry because the source reports no committee approval; removed the duplicate DatasetVersion field.
+  - code/: corrected the converter package name and the re-run instructions. No recording, channel or motion file changed.
+
 1.0.19	2026-12-20
   - 2026-12-25 NEMAR admin edit: removed sourcedata/ (original source files); no recording, channel or event file changed.
   - Scrubbed cluster paths, personal identities, contact details, internal process labels, and retrieval metadata from code/ and curated sourcedata documentation.

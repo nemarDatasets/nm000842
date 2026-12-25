@@ -6,7 +6,7 @@ downloaded only when the licence of THAT location is one of CC-BY, CC-BY-SA, CC0
 CC-BY-NC-SA (recorded as non-commercial: allowed for this private, non-commercial copy). Anything else (ND, publisher
 licence, unknown) -> no PDF, citation only. Writes <out>/<id>/decision.json and, when allowed, <doi-slug>.pdf + LICENSE.txt.
 
-usage: python -m bids_converter.enrich_paper --out DIR --plan plan.tsv --links paper_links.csv id [id ...]
+usage: python -m fnirs_bids.enrich_paper --out DIR --plan plan.tsv --links paper_links.csv id [id ...]
 """
 from __future__ import annotations
 

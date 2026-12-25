@@ -3,7 +3,7 @@
 Scans text files (json/tsv/txt/md/README/CHANGES), every path component, and every string dataset/attribute of
 .snirf (HDF5) files. Flags: calendar dates whose day is not 01, e-mail addresses, phone numbers, identifier keywords
 (MRN, DOB, patient name ...), and optional forbidden tokens (e.g. source subject codes that were pseudonymised).
-Usage: python -m bids_converter.privacy <tree> <report.json> [--tokens file]
+Usage: python -m fnirs_bids.privacy <tree> <report.json> [--tokens file]
 """
 from __future__ import annotations
 

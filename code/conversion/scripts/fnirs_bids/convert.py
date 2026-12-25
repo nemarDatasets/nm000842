@@ -1,7 +1,7 @@
 """Convert one census fNIRS dataset to BIDS-NIRS (BIDS 1.10).
 
 Usage (inside a batch job):
-  python -m bids_converter.convert --id <plan id> --out <bids dir> --work <work dir> [--config configs/<id>.json]
+  python -m fnirs_bids.convert --id <plan id> --out <bids dir> --work <work dir> [--config configs/<id>.json]
          [--commit <sha>] [--limit N]
 
 Inputs: R6/plan/plan.tsv row, census row (fnirs_datasets_papers.csv) and the census measure record listing every

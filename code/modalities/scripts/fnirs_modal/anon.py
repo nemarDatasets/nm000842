@@ -16,7 +16,7 @@ import re
 
 DATE_RX = re.compile(r'^\s*(\d{4})-(\d{2})-(\d{2})')
 MON = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*'
-# date patterns of R6/bin/fnirs_datescan.py (deposit_passb_datescrub) and bids_converter.privacy, used to redact free-text comments
+# date patterns of R6/bin/fnirs_datescan.py (deposit_passb_datescrub) and fnirs_bids.privacy, used to redact free-text comments
 TEXT_DATES = [
     re.compile(r'\b(\d{1,2})[ -]' + MON + r'[ -](\d{2,4})\b', re.I),
     re.compile(r'\b' + MON + r' +(\d{1,2}),? +(\d{4})\b', re.I),

@@ -12,7 +12,7 @@ channels per-recording channel / source / detector / S-D pair / wavelength / typ
          scalp-coupling index for wavelength pairs), outlier recordings / subjects (robust z) and layout variation.
 
 Never prints or stores signal values beyond summary statistics; never stores participant-identifying text.
-usage: python -m bids_converter.qc --tree T --id ID --out DIR [--jobs N] [--max-files N] [--plots]
+usage: python -m fnirs_bids.qc --tree T --id ID --out DIR [--jobs N] [--max-files N] [--plots]
 Writes DIR/units.json, DIR/channels.json, DIR/recordings.tsv and (with --plots) DIR/*.png.
 """
 from __future__ import annotations

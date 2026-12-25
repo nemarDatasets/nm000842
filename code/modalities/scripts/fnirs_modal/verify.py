@@ -6,7 +6,7 @@ For every item of the conversion report:
   microvolts) must agree within 1e-5 (copied files: exact bytes, so equal; BrainVision float32 writes: rounding only);
   events.tsv rows must equal the annotations MNE reads.
 - physio / motion: row and column counts of the data file against the sidecar / channels.tsv and the conversion report.
-- every added text file: no date-like string with a day other than 01, no privacy finding (bids_converter.privacy patterns);
+- every added text file: no date-like string with a day other than 01, no privacy finding (fnirs_bids.privacy patterns);
   every EDF header passes the campaign rule (patient X, recording 'Startdate X', startdate day 01).
 """
 from __future__ import annotations
@@ -117,7 +117,7 @@ def check_copy(tree, item):
 def scan_added_text(tree, files):
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from bids_converter.privacy import scan_text
+    from fnirs_bids.privacy import scan_text
     hits = []
     for f in files:
         p = os.path.join(tree, f)

@@ -197,7 +197,7 @@ def cmd_convert(a):
 
 def cmd_assemble(a):
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from bids_converter.enrich import annex_ext
+    from fnirs_bids.enrich import annex_ext
     T = f'{R6}<PATH_TO_DATA>'
     rev = subprocess.run(['git', '-C', T, 'rev-parse', a.rev], check=True, capture_output=True, text=True).stdout.strip()
     st = basetree.materialise(T, rev, a.out)
