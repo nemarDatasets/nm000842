@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single-participant recording of frontal functional near-infrared spectroscopy (fNIRS) during standing still, with synchronous head-mounted and chest-phone inertial motion recordings. The dataset contains oxygenated and deoxygenated haemoglobin concentration changes from 96 channels sampled at 75 Hz, converted to BIDS-NIRS (SNIRF) with accompanying motion data. The sole participant is the dataset author.",
-  "methods_description": "fNIRS was recorded from 96 channels at 75 Hz, with HbO and HbR concentration changes released rather than raw light intensities. A headband IMU (accelerometer and gyroscope, 12 channels at 75 Hz, sharing the fNIRS clock) and a chest-worn phone sensor log (18 channels at about 140.8 Hz, with its own documented clock offset) were recorded synchronously. The recording took place in a closed behavioural lab, and the values were converted to BIDS without filtering, resampling, cropping or rescaling.",
+  "description": "This dataset provides a single frontal functional near-infrared spectroscopy (fNIRS) recording of one participant during quiet standing (standstill), with synchronous head inertial measurement unit (IMU) data and a chest-phone sensor log. The fNIRS data contain 96 channels of oxygenated and deoxygenated haemoglobin concentration changes sampled at 75 Hz and are converted to BIDS-NIRS (SNIRF) with BIDS Motion recordings. It is a NEMAR conversion of a public Zenodo release.",
+  "methods_description": "Frontal fNIRS was recorded with a headband at 75 Hz (96 channels, HbO/HbR concentration changes, no short-separation channels). Head accelerometer and gyroscope data were recorded synchronously by the headband (12 channels, 75 Hz, sharing the fNIRS clock), and a chest-worn phone logged additional motion sensor data (18 channels, about 140.8 Hz) with its own clock offset. The recording took place in a closed behavioural lab with a single participant. Values were converted unchanged, without filtering, resampling or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,22 +21,21 @@
       "term": "fNIRS"
     },
     {
-      "term": "near-infrared spectroscopy"
-    },
-    {
-      "term": "standstill"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "inertial measurement unit"
     },
     {
-      "term": "motion"
+      "term": "standstill"
     },
     {
-      "term": "hemoglobin"
+      "term": "head motion"
     },
     {
-      "term": "BIDS-NIRS"
+      "term": "hemoglobin concentration"
     }
   ],
   "related_identifiers": [
@@ -68,7 +67,7 @@
     "nirs"
   ],
   "sizes": [
-    "97.85 MB (9 files)"
+    "97.81 MB (5 files)"
   ],
   "formats": [
     ".html",
@@ -81,5 +80,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "5e72b64d3d6cbbb5949006a1e12d007d1f1f9778b1a2b028ef0446413ec9278e"
+  "source_hash": "fdf40d3e4afe0481c7466d9dab0980a460a102c54b5c2f3b371d4d64b8a91197"
 }
