@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single-participant frontal functional near-infrared spectroscopy (fNIRS) recording acquired during quiet standing, with synchronous head and phone inertial motion recordings. The release provides oxygenated and deoxygenated haemoglobin concentration changes across 96 channels sampled at 75 Hz, converted to BIDS-NIRS (SNIRF) with accompanying motion data. The sole participant is the dataset author, and the data are a self-recording.",
-  "methods_description": "fNIRS was recorded frontally at 75 Hz (96 channels) with a headband that also carries an accelerometer and gyroscope (Brite motion, 12 channels, same clock as fNIRS). A chest-mounted phone logged additional motion and sensor channels (18 channels, about 140.8 Hz) with a documented clock offset. The recording took place in a closed behavioural lab. The released HbO/HbR values were converted unchanged to BIDS, with no event markers or optode positions available.",
+  "description": "A single-participant recording of frontal functional near-infrared spectroscopy (fNIRS) during standing still, with synchronous head-mounted and chest-phone inertial motion recordings. The dataset contains oxygenated and deoxygenated haemoglobin concentration changes from 96 channels sampled at 75 Hz, converted to BIDS-NIRS (SNIRF) with accompanying motion data. The sole participant is the dataset author.",
+  "methods_description": "fNIRS was recorded from 96 channels at 75 Hz, with HbO and HbR concentration changes released rather than raw light intensities. A headband IMU (accelerometer and gyroscope, 12 channels at 75 Hz, sharing the fNIRS clock) and a chest-worn phone sensor log (18 channels at about 140.8 Hz, with its own documented clock offset) were recorded synchronously. The recording took place in a closed behavioural lab, and the values were converted to BIDS without filtering, resampling, cropping or rescaling.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -30,13 +30,13 @@
       "term": "inertial measurement unit"
     },
     {
+      "term": "motion"
+    },
+    {
       "term": "hemoglobin"
     },
     {
-      "term": "motion capture"
-    },
-    {
-      "term": "BIDS"
+      "term": "BIDS-NIRS"
     }
   ],
   "related_identifiers": [
@@ -71,7 +71,6 @@
     "97.85 MB (9 files)"
   ],
   "formats": [
-    ".cff",
     ".html",
     ".json",
     ".md",
@@ -82,5 +81,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "256fe402e87c0e3e0a7e6377610244b0ea157addbc5826b48de152893ac18a5d"
+  "source_hash": "5e72b64d3d6cbbb5949006a1e12d007d1f1f9778b1a2b028ef0446413ec9278e"
 }
