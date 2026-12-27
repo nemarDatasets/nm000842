@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single-participant dataset of frontal functional near-infrared spectroscopy (fNIRS) recorded with an Artinis Brite system while the participant stood still, together with synchronous head motion (IMU) data and chest motion data from a smartphone. It provides 48 HbO and 48 HbR concentration-change traces at 75 Hz, converted to BIDS-NIRS and BIDS Motion from the original Zenodo release. The recording is intended for exploring fNIRS signals alongside body motion, and the montage lacks short-separation channels.",
-  "methods_description": "Frontal fNIRS was recorded with an Artinis Brite system (two probes, 75 Hz) and exported as haemoglobin concentration changes by OxySoft. Head motion (accelerometer and gyroscope) came from the Brite probes on the same clock as the fNIRS signal. Chest motion was logged by a Samsung Galaxy S23, with its accelerometer at about 51 Hz and its gyroscope at about 15 Hz. The recording lasted about 732 s.",
+  "description": "A single-participant recording of frontal functional near-infrared spectroscopy (fNIRS) acquired with an Artinis Brite system during quiet standing, together with synchronous head and chest motion data. The BIDS derivative contains 48 HbO and 48 HbR concentration-change traces sampled at 75 Hz, head IMU streams sharing the fNIRS clock, and chest-worn smartphone accelerometer and gyroscope logs. It is converted from the Zenodo release into BIDS-NIRS and BIDS Motion formats.",
+  "methods_description": "fNIRS was recorded with an Artinis Brite system (two probes, 24-channel montage) at 75 Hz, exporting haemoglobin concentration changes from OxySoft. Head motion came from accelerometers and gyroscopes in the Brite probes on the same clock. Chest motion came from a Samsung Galaxy S23 logging accelerometer (~51 Hz) and gyroscope (~15 Hz). The participant, who was the author, stood still for about 12 minutes.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,22 +21,21 @@
       "term": "fNIRS"
     },
     {
-      "term": "near-infrared spectroscopy"
+      "term": "Spectroscopy, Near-Infrared",
+      "subject_scheme": "MeSH",
+      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
     },
     {
       "term": "inertial measurement unit"
     },
     {
-      "term": "head motion"
-    },
-    {
       "term": "standstill"
     },
     {
-      "term": "hemoglobin"
+      "term": "head motion"
     },
     {
-      "term": "BIDS"
+      "term": "hemoglobin concentration"
     }
   ],
   "related_identifiers": [
@@ -76,5 +75,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "ba912185c46f84632b1bcdb27574cb01bd8bf66f2e7af09ab61ad1b95b0173c1"
+  "source_hash": "4530b00551204959a5cf9cac360b02d5b60f39f73ca960992f28f496e1a7b98c"
 }
