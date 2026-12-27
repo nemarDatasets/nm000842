@@ -41,3 +41,7 @@ The conversion scripts and review records in `code/` document separate processin
 The author describes the self-recording in section 9 of the [source README](https://zenodo.org/records/21964830/files/README.md).
 
 > Single participant = the author, who recorded and is depositing these data.
+
+## Ethics Statement
+
+Per Zenodo record 21964830 README §9, this single recording is an author self-recording collected by the dataset author.
