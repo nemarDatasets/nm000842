@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single-participant recording of frontal functional near-infrared spectroscopy (fNIRS) acquired with an Artinis Brite system while the participant stood still, together with synchronous head and chest motion data. The BIDS derivative provides 48 HbO and 48 HbR concentration-change traces at 75 Hz exported from OxySoft, head IMU streams sharing the fNIRS clock, and a smartphone chest accelerometer and gyroscope log. It is converted from a Zenodo release into BIDS-NIRS and BIDS Motion formats.",
-  "methods_description": "Frontal fNIRS was recorded with an Artinis Brite device (24-channel montage, two probes, 75 Hz) while one participant stood still. Hemoglobin concentration changes were exported by OxySoft and used without recomputation. Head motion came from the Brite probe accelerometers and gyroscopes, and chest motion came from a Samsung Galaxy S23 sensor log, with accelerometer at about 51 Hz and gyroscope at about 15 Hz.",
+  "description": "A single-participant derivative dataset containing frontal functional near-infrared spectroscopy (fNIRS) recorded with an Artinis Brite system, together with synchronous head IMU and chest-phone motion data, from one person standing still. The fNIRS data comprise 48 HbO and 48 HbR concentration-change traces at 75 Hz exported by OxySoft, converted to BIDS-NIRS with accompanying BIDS Motion recordings. The dataset is a conversion of a public Zenodo release and serves as a compact example of fNIRS recorded alongside motion sensors.",
+  "methods_description": "Frontal fNIRS was recorded with an Artinis Brite device (two probes, 24-channel montage, 75 Hz) while the participant stood still for about 732 s. Head motion (accelerometer and gyroscope) shared the fNIRS clock, and chest motion was logged by a Samsung Galaxy S23 phone with accelerometer at about 51 Hz and gyroscope at about 15 Hz. Haemoglobin concentration changes were taken directly from the OxySoft export without recomputation from optical intensities.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,21 +21,22 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "near-infrared spectroscopy"
     },
     {
       "term": "inertial measurement unit"
     },
     {
-      "term": "standstill"
-    },
-    {
       "term": "head motion"
     },
     {
-      "term": "hemoglobin concentration"
+      "term": "standstill"
+    },
+    {
+      "term": "hemoglobin"
+    },
+    {
+      "term": "BIDS"
     }
   ],
   "related_identifiers": [
@@ -75,5 +76,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "7251da584a79ba772832a5f09676f7860b22878239afe2d7d695e8f6a47eb87a"
+  "source_hash": "e5fdcceb748e732ac89018d524d3386394a252e25e80b0de4134ab792d12b4e3"
 }
