@@ -1,4 +1,5 @@
 {
+    "Description": "Interleaved chest phone sensor updates. SamplingFrequency is the mean row rate. The time column gives seconds from logger start and the last timestamp defines RecordingDuration.",
     "TaskName": "standstill",
     "SamplingFrequency": 140.811,
     "LATENCYChannelCount": 1,

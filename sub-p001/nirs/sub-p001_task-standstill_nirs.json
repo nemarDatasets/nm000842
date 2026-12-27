@@ -1,4 +1,5 @@
 {
+  "Description": "OxySoft haemoglobin concentration changes during standing. The 96 exported traces consist of 48 HbO and 48 HbR signals.",
   "TaskName": "standstill",
   "SamplingFrequency": 75.0,
   "NIRSChannelCount": 96,

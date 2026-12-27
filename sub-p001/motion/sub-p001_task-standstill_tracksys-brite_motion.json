@@ -1,4 +1,5 @@
 {
+    "Description": "Head motion from the two Brite probes. Each row corresponds to the same sample in the fNIRS recording.",
     "TaskName": "standstill",
     "SamplingFrequency": 75.0,
     "ACCELChannelCount": 6,
