@@ -7,7 +7,7 @@
 - hbr: OK in 1 recordings; declared units channels.tsv {"uM": 48}, SNIRF {"uM": 48}; median channel SD 0.0194536
 - Sampling: sidecar SamplingFrequency {"75.0": 1}; 0 recordings differ >1% from the SNIRF time vector; time unit {"s": 1}.
 - Events: 0 events in 0 events.tsv; 0 after the end, 0 before the start; onset units suspect: {}.
-- Declared units are kept as released: a unit is only corrected when the source states it; otherwise "unit as released, not stated".
+- The uM label follows the OxySoft manual cited in code/facts.json. The source table does not give a concentration unit.
 
 ## Channels (channels.json, recordings.tsv)
 

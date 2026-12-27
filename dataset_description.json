@@ -12,7 +12,7 @@
   "GeneratedBy": [
     {
       "Name": "Depositor processing (as released)",
-      "Description": "The release holds oxygenated haemoglobin (HbO) and deoxygenated haemoglobin (HbR) concentration changes and no measured light intensities; this copy converts the released values unchanged. The source record description (https://doi.org/10.5281/zenodo.21964830) says: \"The full time-series is provided as an open spreadsheet export (with the channel legend); the proprietary OxySoft raw and project files are included as the authoritative source.\" Whether further processing steps described in the source record (for example filtering, detrending or motion correction) were applied to the released files is not stated by the source, unless noted elsewhere in this README. Source format as read by the converter: signal tables."
+      "Description": "The OxySoft table contains haemoglobin concentration changes. The conversion uses these values directly, without recomputing them from optical intensities."
     },
     {
       "Name": "BIDS-NIRS conversion",
@@ -24,7 +24,7 @@
       "Name": "Motion modality complement",
       "Version": "bbec9f3add",
       "CodeURL": "https://github.com/nemarDatasets/nm000842/tree/main/code/modalities",
-      "Description": "Adds the Motion recordings of the same public release to this NEMAR deposit (BIDS 1.10 datatypes; fNIRS files unchanged)."
+      "Description": "Conversion of headband and chest-phone sensor data from the same release to BIDS Motion."
     }
   ],
   "SourceDatasets": [
@@ -35,5 +35,5 @@
     }
   ],
   "HowToAcknowledge": "Please cite Jensenius, Alexander Refsum. \"fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)\". https://doi.org/10.5281/zenodo.21964830, and this NEMAR deposit.",
-  "Version": "1.0.20"
+  "Version": "1.0.21"
 }

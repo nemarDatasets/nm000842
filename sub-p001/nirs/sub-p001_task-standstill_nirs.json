@@ -8,5 +8,5 @@
   "RecordingType": "continuous",
   "Manufacturer": "Artinis",
   "ManufacturersModelName": "Brite",
-  "SNIRFContainerNotes": "Optode positions are stored as NaN in the SNIRF probe: the conversion kept only positions stored inside the original recording files, and these carried none (earlier versions of these files held zeros, which are not positions). Positions kept elsewhere in the original release (for example probe or layout files) may still be recovered."
+  "SNIRFContainerNotes": "The 48 source and 48 detector indices enumerate channel pairs in export order. They do not represent physical optode counts. The signal table provides no coordinates. SNIRF stores missing positions as NaN."
 }

@@ -1,3 +1,7 @@
+1.0.21	2026-12-27
+  - Reconciled the README with the three recordings and the removal of the four source documents. Quoted the author’s self-recording statement.
+  - Documented the separate phone clock, logical channel indices and concentration unit convention. Removed the acquisition date from the conversion note.
+
 1.0.20	2026-12-25
   - README: updated the source, scope, directory layout, ethics and known-limitation sections to match the repository after sourcedata/ was removed.
   - dataset_description.json: corrected the source version to 1.5.1 and its DOI link; removed the EthicsApprovals entry because the source reports no committee approval; removed the duplicate DatasetVersion field.

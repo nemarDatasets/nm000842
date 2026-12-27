@@ -15,7 +15,7 @@
       "confidence": "software-convention",
       "source": "OxySoft User Manual v1.0 (Artinis), copy https://www.scribd.com/document/668055804/OxySoft-Manual-v1-0, Chap. 4",
       "quote": "Concentration changes, which are based on the measured optical densities, are displayed in the graphs with traces in micromolar (µM). ... The unit along the y-axis is relative concentration (µmol, 10-6 mol/l)",
-      "note": "channel_legend.txt starts \"OxySoft export of: standstill.14.12.23\"; sensor_provenance.tsv: \"units fNIRS O2Hb/HHb: concentration change\" (no unit). Magnitude: median |O2Hb| 1.08, std 0.41 -> consistent with uM."
+      "note": "The channel legend identifies an OxySoft export. sensor_provenance.tsv: \"units fNIRS O2Hb/HHb: concentration change\" (no unit). Magnitude: median |O2Hb| 1.08, std 0.41 -> consistent with uM."
     },
     "device": {
       "value": "Artinis Brite (Brite Frontal 24 channels, 2 probes 25054/25055)",
