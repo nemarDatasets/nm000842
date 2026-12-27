@@ -1,3 +1,6 @@
+1.0.23	2026-12-27
+  - Locked the existing SNIRF annex pointer. The recording content and annex key are unchanged.
+
 1.0.22	2026-12-27
   - Explained the phone duration calculation, retained sensor readings and excluded source fields in the README and motion documentation.
   - Defined the repeated-sample metric and reported the longest constant stretch across the fNIRS channels.
