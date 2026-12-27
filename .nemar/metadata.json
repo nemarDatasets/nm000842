@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "This dataset provides a single frontal functional near-infrared spectroscopy (fNIRS) recording of one participant during quiet standing (standstill), with synchronous head inertial measurement unit (IMU) data and a chest-phone sensor log. The fNIRS data contain 96 channels of oxygenated and deoxygenated haemoglobin concentration changes sampled at 75 Hz and are converted to BIDS-NIRS (SNIRF) with BIDS Motion recordings. It is a NEMAR conversion of a public Zenodo release.",
-  "methods_description": "Frontal fNIRS was recorded with a headband at 75 Hz (96 channels, HbO/HbR concentration changes, no short-separation channels). Head accelerometer and gyroscope data were recorded synchronously by the headband (12 channels, 75 Hz, sharing the fNIRS clock), and a chest-worn phone logged additional motion sensor data (18 channels, about 140.8 Hz) with its own clock offset. The recording took place in a closed behavioural lab with a single participant. Values were converted unchanged, without filtering, resampling or rescaling.",
+  "description": "A single-participant dataset of frontal functional near-infrared spectroscopy (fNIRS) recorded with an Artinis Brite system while the participant stood still, together with synchronous head motion (IMU) data and chest motion data from a smartphone. It provides 48 HbO and 48 HbR concentration-change traces at 75 Hz, converted to BIDS-NIRS and BIDS Motion from the original Zenodo release. The recording is intended for exploring fNIRS signals alongside body motion, and the montage lacks short-separation channels.",
+  "methods_description": "Frontal fNIRS was recorded with an Artinis Brite system (two probes, 75 Hz) and exported as haemoglobin concentration changes by OxySoft. Head motion (accelerometer and gyroscope) came from the Brite probes on the same clock as the fNIRS signal. Chest motion was logged by a Samsung Galaxy S23, with its accelerometer at about 51 Hz and its gyroscope at about 15 Hz. The recording lasted about 732 s.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,21 +21,22 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "near-infrared spectroscopy"
     },
     {
       "term": "inertial measurement unit"
     },
     {
-      "term": "standstill"
-    },
-    {
       "term": "head motion"
     },
     {
-      "term": "hemoglobin concentration"
+      "term": "standstill"
+    },
+    {
+      "term": "hemoglobin"
+    },
+    {
+      "term": "BIDS"
     }
   ],
   "related_identifiers": [
@@ -53,11 +54,6 @@
       "identifier": "https://nemar.org/dataset/nm000842",
       "identifier_type": "URL",
       "relation_type": "IsDescribedBy"
-    },
-    {
-      "identifier": "10.5281/zenodo.21638584",
-      "identifier_type": "DOI",
-      "relation_type": "IsDerivedFrom"
     }
   ],
   "resource_type_general": "Dataset",
@@ -80,5 +76,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "fdf40d3e4afe0481c7466d9dab0980a460a102c54b5c2f3b371d4d64b8a91197"
+  "source_hash": "ba912185c46f84632b1bcdb27574cb01bd8bf66f2e7af09ab61ad1b95b0173c1"
 }
