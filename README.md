@@ -16,11 +16,13 @@ There is 1 participant, 0 sessions encoded as BIDS session directories and 3 rec
 | Head motion (`tracksys-brite`, TSV) | 12 | 54,931 | 75 Hz | 732.413 s |
 | Chest motion (`tracksys-phone`, TSV) | 18 | 85,121 | 140.811 Hz effective row rate | 604.540 s |
 
-The Brite probes share a clock with the fNIRS signal. Each contributes three accelerometer and three gyroscope axes. The Samsung Galaxy S23 log interleaves measurements from different sensors. Its accelerometer runs at about 51 Hz and its gyroscope at about 15 Hz. Use the time column for timing. The source README estimates that phone time zero falls 134 seconds into the fNIRS recording.
+The Brite probes share a clock with the fNIRS signal. Each contributes three accelerometer and three gyroscope axes. The Samsung Galaxy S23 log interleaves measurements from different sensors. Its accelerometer runs at about 51 Hz and its gyroscope at about 15 Hz.
+
+The first and last phone timestamps are 0.039683 and 604.539615 seconds after logger start. The table gives the elapsed time from logger start. The 604.505 seconds in `code/modalities/motion_report.json` is the row count divided by the rounded mean row rate. Use the time column for individual samples. The source README estimates that phone time zero falls 134 seconds into the fNIRS recording.
 
 ## Conversion scope and privacy
 
-Two tables from the source archive supply all three recordings. The standstill time series supplies the optical and head motion data. The raw phone log supplies the chest data. The conversion excludes probe timestamps and battery values, wrist measurements, environmental features, diary data, montage images, audio and video.
+Two tables from the source archive supply all three recordings. The standstill time series supplies the optical and head motion data. The raw phone log supplies the chest data. The phone table retains pressure and light readings but omits the logger gain setting. The conversion also excludes probe timestamps, battery values, calibration flags, wrist measurements, audio and video features, diary data, montage images, proprietary project files and audiovisual recordings.
 
 The current tree contains no `sourcedata/` directory or source archive. The four source documents listed in the earlier inventory (`CITATION.cff`, `LICENSE.txt`, `README.md` and `SHA256SUMS.txt`) are no longer bundled. The root README and LICENSE describe this distribution. The SNIRF measurement date and time are marked unknown. Motion timing is relative to the recording clocks.
 
@@ -28,7 +30,9 @@ The current tree contains no `sourcedata/` directory or source archive. The four
 
 The source describes a 24-channel montage and lists 96 signal columns in its time-series export. Across the two probes, the conversion preserves 48 HbO and 48 HbR traces at the acquisition rate of 75 Hz. Each exported pair receives one source and one detector index in table order because the device labels repeat across probes. The 48 indices of each kind are logical labels. The source describes 40 physical sources and 16 receivers. Coordinates are unavailable in the signal table.
 
-The `uM` unit follows the OxySoft manual cited in `code/facts.json`. The table itself omits the unit. The conversion did not rescale the values. The channel check in `code/qc/channels.json` found 18 of 96 channels flat for more than half the recording. All remain included. The author cautions that the montage lacks short-separation channels and requires systemic correction before neural inference.
+The `uM` unit follows the OxySoft manual cited in `code/facts.json`. The table itself omits the unit. The conversion did not rescale the values.
+
+The channel check in `code/qc/channels.json` counts adjacent samples with equal values. In 18 of 96 channels, more than half of consecutive sample pairs had equal values. The longest constant stretch across all channels was 40 samples at 75 Hz. All channels remain included. The author cautions that the montage lacks short-separation channels and requires systemic correction before neural inference.
 
 The conversion scripts and review records in `code/` document separate processing stages. The initial fNIRS conversion predates the addition of motion. The report in `derivatives/neuralreport/` covers the single fNIRS recording.
 

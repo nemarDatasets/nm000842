@@ -1,8 +1,7 @@
-# code/modalities
+# Motion conversion
 
-Converter used to add the Motion recordings of the original release to this copy (lane modal1108,
-bids-conversion commit bbec9f3add, scripts/fnirs_modal). <modality>_report.json holds the per-recording numbers:
-sampling rate and samples, channel types, units check (median absolute value and offset-free amplitudes in microvolts),
-mains frequency from the spectrum, events, the shared-trigger check against the fNIRS events of the same run, and the
-data-copy check. scripts/fnirs_modal is the converter; datasets/<source id>.py maps the release files to this copy's own
-subject/session/run labels. The campaign paths module (paths.py) and the test suite are not included.
+The converter in `scripts/fnirs_modal/datasets/zenodo_21638584.py` selects the headband and phone columns. The two probes share the fNIRS time base. The phone uses its own clock.
+
+`motion_report.json` lists the two streams, sample counts, sensor types, acceleration checks, synchronization evidence and exclusions. The reported duration in seconds is the number of rows divided by the sampling frequency, as computed in `scripts/fnirs_modal/datasets/common.py`. For the interleaved phone log, the sidecar instead gives the final timestamp relative to logger start. Use the phone time column for alignment.
+
+The converter snapshot comes from commit `bbec9f3add`. The original path configuration and test suite are outside this snapshot.

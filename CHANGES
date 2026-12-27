@@ -1,3 +1,8 @@
+1.0.22	2026-12-27
+  - Explained the phone duration calculation, retained sensor readings and excluded source fields in the README and motion documentation.
+  - Defined the repeated-sample metric and reported the longest constant stretch across the fNIRS channels.
+  - Regenerated the fNIRS NeuralReport.
+
 1.0.21	2026-12-27
   - Reconciled the README with the three recordings and the removal of the four source documents. Quoted the author’s self-recording statement.
   - Documented the separate phone clock, logical channel indices and concentration unit convention. Removed the acquisition date from the conversion note.
