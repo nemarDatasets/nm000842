@@ -35,5 +35,6 @@
     }
   ],
   "HowToAcknowledge": "Please cite Jensenius, Alexander Refsum. \"fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)\". https://doi.org/10.5281/zenodo.21964830, and this NEMAR deposit.",
-  "Version": "1.0.25"
+  "Version": "1.0.25",
+  "DatasetDOI": "10.82901/nemar.nm000842"
 }
