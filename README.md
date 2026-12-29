@@ -42,6 +42,4 @@ The author describes the self-recording in section 9 of the [source README](http
 
 > Single participant = the author, who recorded and is depositing these data.
 
-## Ethics Statement
-
-Per Zenodo record 21964830 README §9, this single recording is an author self-recording collected by the dataset author.
+The only participant is the author, who recorded and published these data. The source names no ethics committee. No committee approval is claimed here, because this is a self-recording by the author.

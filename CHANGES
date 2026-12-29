@@ -1,3 +1,6 @@
+1.0.25	2026-12-29
+  - README: one ethics section instead of two; it says why no committee approval is claimed.
+
 1.0.24	2026-12-27
   - code/review/: wording on subject labels and source files (2026-12-28).
   - Regenerated NeuralReport from the locked recording and described the three streams in their sidecars.
