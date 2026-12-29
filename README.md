@@ -1,3 +1,5 @@
+[![DOI](https://img.shields.io/badge/DOI-10.82901%2Fnemar.nm000842-blue)](https://doi.org/10.82901/nemar.nm000842)
+
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
 This BIDS derivative contains frontal fNIRS and two motion streams from one person standing still. The task label `standstill` refers to that single trial. The fNIRS values are haemoglobin concentration changes exported by OxySoft.
