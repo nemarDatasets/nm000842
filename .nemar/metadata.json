@@ -2,8 +2,8 @@
   "version": "2.0",
   "pipeline_stage": "validated",
   "title": "fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)",
-  "description": "A single-participant dataset of frontal functional near-infrared spectroscopy (fNIRS) recorded with an Artinis Brite system while the author stood still. It is accompanied by synchronous head inertial motion data and chest motion data from a smartphone. The fNIRS traces are OxySoft haemoglobin concentration changes (48 HbO and 48 HbR channels at 75 Hz), converted to BIDS-NIRS with BIDS Motion complements.",
-  "methods_description": "Frontal fNIRS was recorded at 75 Hz with an Artinis Brite device with two probes, and OxySoft exported haemoglobin concentration changes. The Brite probes provided head accelerometer and gyroscope data on the same clock as the fNIRS signal. A Samsung Galaxy S23 logged chest accelerometer and gyroscope data at roughly 51 Hz and 15 Hz. The participant stood still for about 12 minutes.",
+  "description": "A single-participant dataset of frontal functional near-infrared spectroscopy (fNIRS) recorded with an Artinis Brite system while the participant stood still. It includes 48 HbO and 48 HbR concentration-change traces at 75 Hz, head motion from the headband's accelerometers and gyroscopes, and chest motion from a smartphone. This BIDS derivative converts the Zenodo release to BIDS-NIRS and BIDS Motion.",
+  "methods_description": "Frontal fNIRS was acquired with two Artinis Brite probes at 75 Hz, and OxySoft exported haemoglobin concentration changes. Head accelerometer and gyroscope data share the fNIRS clock. Chest motion was logged with a Samsung Galaxy S23, with the accelerometer at about 51 Hz and the gyroscope at about 15 Hz. One participant, the author, stood still for about 732 s.",
   "license": "CC-BY-4.0",
   "dataset_type": "derivative",
   "authors": {
@@ -21,10 +21,7 @@
       "term": "fNIRS"
     },
     {
-      "term": "Spectroscopy, Near-Infrared",
-      "subject_scheme": "MeSH",
-      "scheme_uri": "https://id.nlm.nih.gov/mesh/",
-      "value_uri": "http://id.nlm.nih.gov/mesh/D019265"
+      "term": "near-infrared spectroscopy"
     },
     {
       "term": "inertial measurement unit"
@@ -36,7 +33,10 @@
       "term": "head motion"
     },
     {
-      "term": "BIDS-NIRS"
+      "term": "hemoglobin"
+    },
+    {
+      "term": "BIDS"
     }
   ],
   "related_identifiers": [
@@ -76,5 +76,5 @@
     ".txt",
     ".yml"
   ],
-  "source_hash": "9ec5f97ee8af953e3659b9c25a8ebe790eb7d12038cada1c0a74f5fd47e2368f"
+  "source_hash": "71e9efd1a18c6d8faabda0e29bc1662d46ea0f4133ea9fed62bf85f1fe33d03a"
 }
