@@ -115,7 +115,7 @@ sub-p001
 ```
 {
   "participant_id": {
-    "Description": "BIDS subject label (source code kept when it is a plain code; otherwise replaced by p### to avoid identifying names)"
+    "Description": "BIDS subject label"
   }
 }
 
@@ -124,7 +124,7 @@ sub-p001
 ```
 # fNIRS standstill: frontal near-infrared spectroscopy with synchronous head IMU (single recording)
 
-NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). It is not for publication by this deposit; please obtain and cite the original release.
+NEMAR copy of a public fNIRS data release, converted to BIDS-NIRS (BIDS 1.10, SNIRF). Please cite the original release.
 
 ## Original description (repository metadata, shortened)
 
@@ -158,10 +158,10 @@ A single 12-minute standstill recording (2023-12) with an Artinis Brite frontal 
 
 - signal tables were written to SNIRF 1.1. Hemoglobin columns became processed channels (SNIRF dataType 99999 with dataTypeLabel HbO/HbR/HbT; BIDS types NIRSCWHBO/NIRSCWHBR, HbT as MISC); values are unchanged. The tables carry no probe layout, so source/detector indices are the channel numbers of the export (S<k>_D<k>), not optode identities; no positions exist (optodes n/a). Event codes from the marker column became stim groups; durations are n/a.
 - OxySoft export of one Artinis Brite (two probes) standstill recording: sample_index, 96 alternating <probe>_Rx<r>_-_Tx<t>_O2Hb/_HHb concentration columns (48 channels), then head IMU, timestamp, battery and an empty Event column (not converted).
-- Subject labels: plain source codes are kept; other source codes (names, initials, dates in folder names) are replaced by p###. The source-file -> BIDS mapping is kept by the depositor and not included.
+- Subject labels are neutral codes.
 - No signal was filtered, resampled, cropped or rescaled. The conversion was checked by re-reading every output SNIRF and comparing samples, time vector and channel list with the source file (all equal), and by counting events independently in the source.
 - 0 of 1 converted files open with mne.io.read_raw_snirf (MNE-Python).
-- Original files are not included under sourcedata/ in this copy (they keep acquisition dates and source folder names that this copy removes); they remain available from the source repository.
+- Original files are not included under sourcedata/ in this copy.
 - Notes from the readers: signal table without a probe layout: source/detector indices are the table channel numbers; time = sample index / 75.0 Hz (README §1/§2 'O2Hb/HHb at 75 Hz'; fnirs_data/channel_legend.txt 'Datafile sample rate: 75.00 Hz'; metadata/fnirs_data_dictionary.tsv '54931 rows @ 75 Hz'; probe timestamps give 74.95 Hz over 732.9 s).
 
 ## Optode positions
